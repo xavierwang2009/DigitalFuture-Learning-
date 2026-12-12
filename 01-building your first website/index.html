@@ -46,7 +46,7 @@
       <li><span class="swatch fam-ai"></span>AI skills</li>
       <li><span class="swatch fam-plan"></span>Plan &amp; test</li>
     </ul>
-    <div class="progress-wrap"><p id="progress-label">0 of 12 lessons complete</p><progress id="progress" class="sr-only" max="12" value="0" aria-labelledby="progress-label"></progress></div>
+    <div class="progress-wrap"><p id="progress-label">0 of 11 lessons complete</p><progress id="progress" class="sr-only" max="11" value="0" aria-labelledby="progress-label"></progress></div>
   </section>
   <div class="sidebar-bottom">
     <button id="facilitator" class="full-width"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>Xavier’s session notes</button>
@@ -203,14 +203,6 @@ const lessons=[
  hint:'JavaScript is case-sensitive: querySelector, not queryselector. If something goes wrong, the note under the editor shows the error and its line. Scripts run only inside the preview, and the preview cannot reach the internet.',
  question:'What does addEventListener do?',options:['Waits for an event, such as a click, then runs code','Changes the color of the page'],answer:0,
  explain:'It connects an event, such as a click, to the code that should run when it happens.'},
-{title:'Usable on every screen',session:1,tab:'css',source:'Styling_the_content',
- intro:'A website is ready when people can read it and find their way, on a laptop or a phone.',
- learn:'Readable text needs strong contrast and enough line-height. Clear navigation needs headings and links that say where they lead. max-width stops lines from growing too long, and a @media rule changes styles on small screens. An automated check finds some problems; a person finds the rest.',
- tasks:['Switch to Narrow preview. Fix anything that is too wide or hard to read.','Run Check my code and read every result, not just the passes.','Ask your buddy to find one thing that is unclear, then fix it and test again.'],
- hint:'Use Tab to move between links and Enter to open one. A fixed width such as 900px can overflow a phone; max-width lets the page shrink.',
- checks:['I can read the text against its background.','My page fits the narrow preview.','My headings and links say where they lead.','I fixed one problem my buddy found.'],
- question:'Does a passing code check mean the website is finished?',options:['Yes, the computer checks everything','No, people still need to test it'],answer:1,
- explain:'Code checks cover only part of the job. Readability, clarity, and usefulness need human review.'},
 {title:'How AI can help',session:2,tab:'html',source:'',
  intro:'AI tools can suggest designs, write code, and explain errors. You stay the designer: you decide what to keep.',
  learn:'An AI assistant predicts a helpful answer from your description. It is good at ideas, examples, and spotting mistakes. It can also be wrong, sound overconfident, or rewrite more than you asked. Use it for design ideas, code examples, and debugging, and always test and understand what it gives you. Use only tools approved for you, and never share personal details.',
@@ -282,28 +274,25 @@ const elements=[
  [4,'Qs','querySelector','js','Finds an element'],
  [4,'Ev','addEventListener','js','Waits for an event'],
  [4,'Cl','classList','js','Adds or removes a class'],
- [5,'Mw','max-width','css','Limits how wide it grows'],
- [5,'Mq','@media','css','Styles for screen sizes'],
- [5,'Ts','test','plan','A person tries it'],
- [6,'Ds','design help','ai','Ideas for the look'],
- [6,'Cd','code help','ai','Examples to learn from'],
- [6,'Db','debug help','ai','Explains errors'],
- [7,'Pr','prompt','ai','Your request'],
- [7,'St','style','ai','The look you want'],
- [7,'Ft','feature','ai','What it should do'],
- [7,'Cn','constraints','ai','Limits and rules'],
- [8,'Hi','hierarchy','css','What stands out first'],
- [8,'Va','var(--name)','css','Reusable values'],
- [8,'Fx','display: flex','css','Lays items in a row'],
- [9,'Dt','<details>','html','Expands when opened'],
- [9,'Bt','<button>','html','Something to press'],
- [9,'Tg','toggle','js','Switches a class on and off'],
- [10,'It','iterate','ai','Ask, review, change'],
- [10,'Cp','compare','ai','Before and after'],
- [10,'Lg','log','ai','What changed and why'],
- [11,'Ky','keyboard','plan','Tab, Enter, Space'],
- [11,'Sv','save','plan','Your files, downloaded'],
- [11,'Sh','showcase','plan','Explain what improved']
+ [5,'Ds','design help','ai','Ideas for the look'],
+ [5,'Cd','code help','ai','Examples to learn from'],
+ [5,'Db','debug help','ai','Explains errors'],
+ [6,'Pr','prompt','ai','Your request'],
+ [6,'St','style','ai','The look you want'],
+ [6,'Ft','feature','ai','What it should do'],
+ [6,'Cn','constraints','ai','Limits and rules'],
+ [7,'Hi','hierarchy','css','What stands out first'],
+ [7,'Va','var(--name)','css','Reusable values'],
+ [7,'Fx','display: flex','css','Lays items in a row'],
+ [8,'Dt','<details>','html','Expands when opened'],
+ [8,'Bt','<button>','html','Something to press'],
+ [8,'Tg','toggle','js','Switches a class on and off'],
+ [9,'It','iterate','ai','Ask, review, change'],
+ [9,'Cp','compare','ai','Before and after'],
+ [9,'Lg','log','ai','What changed and why'],
+ [10,'Ky','keyboard','plan','Tab, Enter, Space'],
+ [10,'Sv','save','plan','Your files, downloaded'],
+ [10,'Sh','showcase','plan','Explain what improved']
 ].map(([lesson,sym,name,fam,def],i)=>({n:i+1,lesson,sym,name,fam,def}));
 const codeName=e=>e.fam==='html'||e.fam==='css'||e.fam==='js';
 
@@ -367,10 +356,6 @@ const css5=css4+`
 const body6=`body {
   font-family: Georgia, serif;
   background-color: #edf4fa;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 16px;
-  line-height: 1.6;
 }`;
 const media6=`@media (max-width: 500px) {
   h1 {
@@ -392,9 +377,8 @@ const section8=`section {
   padding: 24px;
   margin-bottom: 20px;
 }`;
-const css6=[body6,'','h1, h2 {\n  color: navy;\n}','',section6,'','.fun {\n  color: tomato;\n}','',media6].join('\n');
-const css7=[body6,'','h1, h2 {\n  color: navy;\n}','',section6,'',img7,'','.fun {\n  color: tomato;\n}','',media6].join('\n');
-const css8=[body6,'','h1, h2 {\n  color: navy;\n}','',section8,'',img7,'','.fun {\n  color: tomato;\n}','',media6].join('\n');
+const css7=[body6,'','h1, h2 {\n  color: navy;\n}','',section6,'',img7,'','.fun {\n  color: tomato;\n}'].join('\n');
+const css8=[body6,'','h1, h2 {\n  color: navy;\n}','',section8,'',img7,'','.fun {\n  color: tomato;\n}'].join('\n');
 const root9=`:root {
   --main: #1f3a93;
   --accent: #ff7a00;
@@ -415,24 +399,24 @@ li {
   border-radius: 999px;
 }`;
 const css9parts=[root9,'',body6,'',type9,'',section8,'',list9,'',img7,'','.fun {\n  color: var(--accent);\n}'];
-const css9=[...css9parts,'',media6].join('\n');
+const css9=css9parts.join('\n');
 const dark10=`.dark {
   background: #1c2333;
   color: white;
 }`;
-const css10=[...css9parts,'',dark10,'',media6].join('\n');
+const css10=[...css9parts,'',dark10].join('\n');
 const dark11=`/* Compared light and dark: cards and headings were hard to read. */
 .dark section { background-color: #2a3347; }
 .dark li { background-color: #3a4560; }
 .dark h1,
 .dark h2 { color: #ffd27a; }`;
-const css11=[...css9parts,'',dark10,'',dark11,'',media6].join('\n');
+const css11=[...css9parts,'',dark10,'',dark11].join('\n');
 const focus12=`/* Keyboard test: show clearly where Tab is. */
 button:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }`;
-const css12=[...css9parts,'',dark10,'',dark11,'',focus12,'',media6].join('\n');
+const css12=[...css9parts,'',dark10,'',dark11,'',focus12].join('\n');
 
 const noJS='// Your JavaScript starts in step 5: Meet JavaScript.';
 const js5=`const title = document.querySelector("h1");
@@ -453,7 +437,6 @@ const steps=[
  {html:h3,css:noCSS,js:noJS,note:'A second section adds an image with alt text and a link with descriptive words.'},
  {html:h3,css:css4,js:noJS,note:'The HTML did not change. Three CSS rules set the font, background, heading color, and section spacing.'},
  {html:h3,css:css5,js:js5,note:'Three lines of JavaScript find the h1, wait for a click, and toggle the .fun class that CSS colors.'},
- {html:h3,css:css6,js:js5,note:'The body now has a max-width, line-height, and side padding, and a @media rule shrinks the h1 on phones.'},
  {html:h3,css:css7,js:js5,note:'Debugging with AI: it explained why the image could overflow a phone. We kept one img rule we can explain.'},
  {html:h3,css:css8,js:js5,note:'The prompt asked to make sections easier to scan. We kept one change: white cards with rounded corners.'},
  {html:h3,css:css9,js:js5,note:'Two color variables, three font sizes, and a flex row of interests give the page a calm, consistent design.'},
@@ -477,17 +460,27 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key='xavier-first-website-v2',oldKey='xavier-first-website-v1';
 // The editor shows the example code of the current step; a student's edits are kept per step in byStep.
-const fresh=()=>({html:steps[0].html,css:steps[0].css,js:steps[0].js,current:0,done:[],answers:{},notes:{},checks:[],byStep:{}});
+const fresh=()=>({html:steps[0].html,css:steps[0].css,js:steps[0].js,current:0,done:[],answers:{},notes:{},checks:[],byStep:{},lessons11:true});
 let state=fresh(),storageOK=true,tableFocus=0,currentTab='html',stepTab='html';
 try{
  const saved=JSON.parse(localStorage.getItem(key));
- if(saved&&typeof saved.html==='string'&&typeof saved.css==='string'&&typeof saved.js==='string'&&Number.isInteger(saved.current)&&saved.current>=0&&saved.current<lessons.length&&Array.isArray(saved.done)&&saved.answers&&typeof saved.answers==='object'&&saved.notes&&typeof saved.notes==='object'&&Array.isArray(saved.checks))state=saved;
+ if(saved&&typeof saved.html==='string'&&typeof saved.css==='string'&&typeof saved.js==='string'&&Number.isInteger(saved.current)&&saved.current>=0&&saved.current<12&&Array.isArray(saved.done)&&saved.answers&&typeof saved.answers==='object'&&saved.notes&&typeof saved.notes==='object'&&Array.isArray(saved.checks))state=saved;
  else{
   // Keep a student's code from the earlier version of the workshop; lesson progress starts fresh.
   const old=JSON.parse(localStorage.getItem(oldKey));
   if(old&&typeof old.html==='string'&&typeof old.css==='string'){state.html=old.html;state.css=old.css;}
  }
 }catch{storageOK=false;}
+if(!state.lessons11){
+ // Lesson 6 (Usable on every screen) was removed: shift saved progress for later lessons down by one.
+ const shift=i=>i>5?i-1:i,keep=i=>i!==5;
+ state.current=Math.min(shift(state.current===5?6:state.current),lessons.length-1);
+ state.done=state.done.filter(keep).map(shift);
+ const move=o=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>keep(+k)).map(([k,v])=>[shift(+k),v]));
+ state.answers=move(state.answers);if(state.byStep)state.byStep=move(state.byStep);
+ state.checks=state.checks.filter(k=>Math.floor(k/10)!==5).map(k=>Math.floor(k/10)>5?k-10:k);
+ state.lessons11=true;
+}
 if(!state.byStep||typeof state.byStep!=='object'){
  // Saved by an earlier version: keep the student's own code on the step they were on.
  const own=state.html!==originalHTML||state.css!==originalCSS||state.js!==originalJS;
@@ -606,7 +599,7 @@ Feature: [what I want to improve or add]
 Constraints: change one thing at a time and explain each change. Do not rewrite my whole website.
 I expected [what I wanted], but I see [the problem]. Here is a small piece of my code: [paste code without personal details].
 Give me one hint first, explain why it helps, and ask me to predict the result.</textarea><ol><li>Describe the problem in your own words.</li><li>Predict what the suggestion will change.</li><li>Test it, then explain the result.</li></ol><p class="subtle">This is a prompt helper, not a connected AI chat. Nothing is sent to an AI service by this website.</p>`);};
-$('facilitator').onclick=()=>openDialog('Xavier’s session notes',`<p><strong>10 students · grades 7–11 · two sessions.</strong> Each student owns their page. Use five buddy pairs for checks, with helpers explaining rather than taking over.</p><h3>Session 1 · Website Foundations</h3><p>Plan audience, purpose, and content → headings, paragraphs, and lists → links, images, and sections → CSS in a separate stylesheet → JavaScript’s role → usability on every screen. Outcome: a working page each student can explain and edit.</p><h3>Session 2 · Build with AI</h3><p>How AI helps with design, code, and debugging → writing useful prompts → professional design → one useful interaction → focused iteration → testing and showcase. Outcome: a more polished, interactive page and a repeatable process for improving it with AI.</p><h3>Before class</h3><ul><li>Open this tool on every laptop. Test typing, Run preview, the JS tab, download, and reopening the downloaded files.</li><li>Choose and test the AI tool students may use. This workspace has no AI connection.</li><li>Rehearse one change at a time. Keep demonstrations short and let students build.</li><li>Let students use a nickname, hobby, or fictional profile. No personal photo is required.</li></ul><h3>Check understanding</h3><p>Ask each student to change a heading, explain a CSS rule, explain one line of JavaScript, and show one AI-assisted improvement they understand. Completion marks are self-reported, not test scores. This local tool has no teacher dashboard.</p><h3>If someone finishes early</h3><p>Add a second interaction, a small gallery, or an internal link using an id. Public publishing is outside these two sessions.</p><h3>About the learning source</h3><p>Original exercises organized around <a href="${base}" target="_blank" rel="noopener">MDN’s beginner website guide</a>. Instructional copy is a draft for Xavier to review before teaching.</p>`);
+$('facilitator').onclick=()=>openDialog('Xavier’s session notes',`<p><strong>10 students · grades 7–11 · two sessions.</strong> Each student owns their page. Use five buddy pairs for checks, with helpers explaining rather than taking over.</p><h3>Session 1 · Website Foundations</h3><p>Plan audience, purpose, and content → headings, paragraphs, and lists → links, images, and sections → CSS in a separate stylesheet → JavaScript’s role. Outcome: a working page each student can explain and edit.</p><h3>Session 2 · Build with AI</h3><p>How AI helps with design, code, and debugging → writing useful prompts → professional design → one useful interaction → focused iteration → testing and showcase. Outcome: a more polished, interactive page and a repeatable process for improving it with AI.</p><h3>Before class</h3><ul><li>Open this tool on every laptop. Test typing, Run preview, the JS tab, download, and reopening the downloaded files.</li><li>Choose and test the AI tool students may use. This workspace has no AI connection.</li><li>Rehearse one change at a time. Keep demonstrations short and let students build.</li><li>Let students use a nickname, hobby, or fictional profile. No personal photo is required.</li></ul><h3>Check understanding</h3><p>Ask each student to change a heading, explain a CSS rule, explain one line of JavaScript, and show one AI-assisted improvement they understand. Completion marks are self-reported, not test scores. This local tool has no teacher dashboard.</p><h3>If someone finishes early</h3><p>Add a second interaction, a small gallery, or an internal link using an id. Public publishing is outside these two sessions.</p><h3>About the learning source</h3><p>Original exercises organized around <a href="${base}" target="_blank" rel="noopener">MDN’s beginner website guide</a>. Instructional copy is a draft for Xavier to review before teaching.</p>`);
 $('close-dialog').onclick=()=>$('help-dialog').close();
 $('menu-toggle').onclick=()=>{const opened=$('sidebar').classList.toggle('open');$('menu-toggle').setAttribute('aria-expanded',String(opened));};
 // Two clicks: the first asks, the second puts back the example code for this step.

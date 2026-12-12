@@ -48,7 +48,7 @@ All tokens live in `:root` in `style.css`.
 
 ## Signature: Periodic Table of the Web
 - Each lesson shows its elements as raised tiles: a number, a symbol in its family colour, the name, and a definition. When a lesson is marked complete, its tiles press into the surface one after another (110ms stagger) and a check appears.
-- "Your table" in the rail has 40 small tiles in a 6-column grid (lessons 1–6, then 7–12). It has one tab stop, arrow-key movement, and a tooltip on hover or focus.
+- "Your table" in the rail has 37 small tiles in a 6-column grid, one column per lesson. It has one tab stop, arrow-key movement, and a tooltip on hover or focus.
 
 ## Playground
 - `../playground/index.html` (repo-level, shared by all lectures) links this stylesheet and reuses the same tokens: an editor panel (HTML/CSS/JS tabs, Auto-run), a preview panel with Phone 375 / Tablet 768 / Desktop widths, and an inset console.
@@ -60,6 +60,6 @@ All tokens live in `:root` in `style.css`.
 - Reduced motion turns transitions off.
 
 ## Example code at each step
-- `steps[]` in `index.html` holds the full HTML, CSS, and JS of one example site ("A page about drawing") after each of the 12 lessons; each step only adds what that lesson teaches.
+- `steps[]` in `index.html` holds the full HTML, CSS, and JS of one example site ("A page about drawing") after each of the 11 lessons; each step only adds what that lesson teaches.
 - Opening a lesson loads that step's code into the editor and runs the preview. A student's edits are kept per step (`byStep` in saved state); "Restore the step N example" puts the example back.
 - The lesson shows only the new lines of the step ("New code in step N"), tinted green, with tabs for the languages that changed.
