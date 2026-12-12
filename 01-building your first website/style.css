@@ -557,6 +557,15 @@ h1 {
 .snippet code { font-size: inherit; }
 
 .task-list { margin: 8px 0; padding: 0; list-style: none; counter-reset: task; }
+/* Level up: Plus and Pro challenges for faster or older students */
+.levels { margin: 22px 0 6px; padding: 16px 18px 6px; border-radius: var(--r-lg); background: var(--bg); box-shadow: var(--in-sm); }
+#lesson-body .levels h3 { margin: 0 0 10px; font-size: 15px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.levels h3 span { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.level { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: start; margin: 0 0 12px; }
+#lesson-body .level p { margin: 3px 0 0; font-size: 14px; }
+.level code { white-space: nowrap; }
+.level-tag { display: grid; place-items: center; min-height: 26px; border-radius: var(--r-md); background: var(--bg); box-shadow: var(--out-xs); font-size: 12px; font-weight: 700; color: var(--accent-dark); }
+.level-tag.is-pro { background: var(--accent); color: var(--on-accent); }
 .task-list li {
   counter-increment: task;
   display: grid;
