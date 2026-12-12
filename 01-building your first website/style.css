@@ -567,6 +567,10 @@ h1 {
 .dodont ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.5; }
 .dodont li { margin: 6px 0; }
 .prompt-card { margin: 24px 0 6px; }
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 10px 0 4px; padding: 0; list-style: none; counter-reset: flow; }
+.flow li { counter-increment: flow; padding: 14px 16px; border-radius: var(--r-lg); background: var(--bg); box-shadow: var(--out-sm); font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.flow strong { display: block; margin-bottom: 4px; color: var(--ai); font-size: 15px; }
+.flow strong::before { content: counter(flow) ". "; }
 .prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 #lesson-body .prompt-head h3 { margin: 0; }
 .prompt-head button { min-height: 40px; padding: 8px 14px; font-size: 13.5px; }
