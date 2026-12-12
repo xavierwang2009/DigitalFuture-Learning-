@@ -480,7 +480,7 @@ h1 {
 /* Element tiles: raised until the lesson is complete, then pressed in */
 .elements {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 150px));
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   grid-auto-rows: 1fr;
   align-items: stretch;
   gap: 14px;
@@ -915,7 +915,7 @@ dialog li { margin: 8px 0; }
 }
 
 @media (max-width: 480px) {
-  .elements { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .elements { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Show code exactly as students type it: no "=>" or "!=" ligatures */
