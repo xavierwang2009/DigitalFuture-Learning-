@@ -558,6 +558,21 @@ h1 {
 }
 .snippet code { font-size: inherit; }
 
+/* AI session: dos and don'ts, and copy-and-paste prompt cards */
+.dodont { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 22px 0 6px; }
+.dodont > div { padding: 16px 18px; border-radius: var(--r-lg); background: var(--bg); box-shadow: var(--out-sm); }
+#lesson-body .dodont h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.dodont .do h3 { color: var(--ok); }
+.dodont .dont h3 { color: #a3125c; }
+.dodont ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.5; }
+.dodont li { margin: 6px 0; }
+.prompt-card { margin: 24px 0 6px; }
+.prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+#lesson-body .prompt-head h3 { margin: 0; }
+.prompt-head button { min-height: 40px; padding: 8px 14px; font-size: 13.5px; }
+.prompt-card .snippet, .prompt-card .snippet code { font-family: var(--font); font-size: 14.5px; line-height: 1.6; }
+.prompt-card mark { background: rgba(109, 93, 252, .16); color: #3f32b8; border-radius: 4px; padding: 0 3px; font-weight: 600; }
+
 /* Code at this step: the example site grows one lesson at a time; new lines are tinted */
 .stepcode { margin: 26px 0 8px; }
 .stepcode-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }

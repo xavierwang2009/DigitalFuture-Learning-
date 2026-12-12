@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-A single-page, in-browser workshop that takes a beginner from an idea to a downloaded HTML file they wrote themselves. Twelve lessons across two sessions (Session 1: Website Foundations — planning, HTML, CSS, JavaScript's role, professional design, one interaction; Session 2: Build with AI — free AI tools, clear prompts, one change at a time, moving cartoons, testing and showcase) sit beside a real code editor and a live preview. Success is a student who can change a heading, explain a CSS rule, show one tested improvement, and leave with their own `my-first-website.html`.
+A single-page, in-browser workshop that takes a beginner from an idea to a downloaded HTML file they wrote themselves. Twelve lessons across two sessions (Session 1: Website Foundations — planning, HTML, CSS, JavaScript's role, professional design, one interaction; Session 2: Build with AI — prompting dos and don'ts, copy-and-paste prompts for a personal website, one change at a time, moving cartoons, testing and showcase) sit beside a real code editor and a live preview. Success is a student who can change a heading, explain a CSS rule, show one tested improvement, and leave with their own `my-first-website.html`.
 
 ## Positioning
 
