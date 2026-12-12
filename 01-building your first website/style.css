@@ -567,8 +567,6 @@ h1 {
 .dodont ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.5; }
 .dodont li { margin: 6px 0; }
 .prompt-card { margin: 24px 0 6px; }
-.color-field { width: 88px; height: 48px; padding: 6px; border: 0; border-radius: var(--r-md); background: var(--bg); box-shadow: var(--out-sm); cursor: pointer; }
-.field-note { margin: 10px 0 0; font-size: 13.5px; color: var(--ok); }
 .prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 #lesson-body .prompt-head h3 { margin: 0; }
 .prompt-head button { min-height: 40px; padding: 8px 14px; font-size: 13.5px; }

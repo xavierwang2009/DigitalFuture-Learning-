@@ -161,30 +161,27 @@ const lessons=[
  learn:'A website is a set of files a browser displays. HTML describes the content, CSS controls how it looks, and JavaScript adds behavior. Before writing any of them, decide who the page is for, why it exists, and what it will say.',
  tasks:['Choose your audience: who will visit your page?','Write its purpose in one sentence: what should visitors learn or do?','Sketch your content on paper: an introduction, your interests, and a project or gallery.'],
  hint:'“A page about me, for classmates who want to get to know me” is enough. Use a nickname or fictional name. You do not need a photo of yourself, your school name, or contact details.',
- fields:[['audience','My visitors are','','my classmates and new friends'],['purpose','My page helps them','','get to know me'],['content','My three sections, separated by commas','','About me, My hobbies, My projects']],
+ fields:[['audience','My visitors are'],['purpose','My page helps them'],['content','My three sections will be']],
  question:'Which language describes headings and paragraphs?',options:['HTML','CSS','JavaScript'],answer:0,
  explain:'HTML describes content and structure. CSS changes how it looks, and JavaScript adds behavior.'},
 {title:'Headings, paragraphs & lists',session:1,tab:'html',source:'Creating_the_content',
  intro:'The words between the tags are yours. Start with a heading, an introduction, and a list.',
  learn:'An element usually has an opening tag, content, and a closing tag. In <h1>Hello!</h1>, h1 marks the main heading. Use one h1 for the page title, h2 for section headings, p for paragraphs, and a ul with one li for each list item. Headings describe structure, not just text size.',
- tasks:['Type your nickname, a short introduction, and three hobbies below. Watch the HTML change as you type.','Press Run preview and point to the code behind each change.','Now change something straight in the HTML tab. Keep the opening and closing tags.'],
- fields:[['nickname','My nickname','','Sam'],['intro','One or two sentences about me','','I\'m in grade 8. I love music, soccer, and making things with code.'],['hobbies','My three hobbies, separated by commas','','Playing guitar, Soccer on weekends, Learning to code']],
+ tasks:['Replace “My first website” with your own title.','Rewrite the introduction in two sentences. Keep the opening and closing tags.','Replace the three list items, press Run preview, and point to the code behind each change.'],
  hint:'Keep the angle brackets and the slash in </h1>. The editor holds the visible body of your page; the download adds <!doctype html>, head, title, and body around it.',
  question:'Which element belongs directly inside a ul list?',options:['li','p'],answer:0,
  explain:'Each li is one list item. Put headings and paragraphs outside the list.'},
 {title:'Links, images & sections',session:1,tab:'html',source:'Creating_the_content',
  intro:'Group related content into sections, then add a link and an image that help your visitor.',
  learn:'A section groups one topic and starts with an h2. An anchor, a, creates a link: its href holds the destination. An img shows a picture: src holds the image address and alt describes it for people who cannot see it. img has no closing tag.',
- fields:[['project','One sentence about my project','','This year I\'m building my first website.']],
- tasks:['Write one sentence about your project below and watch the new section use it. Then read the h2 and paragraph it sits in.','Add one image with an alt description that says what it shows.','Add one link with descriptive words instead of “click here.”'],
+ tasks:['Before </main>, add a section with an h2 and a paragraph about a project or goal.','Add one image with an alt description that says what it shows.','Add one link with descriptive words instead of “click here.”'],
  hint:'Only use images you have permission to use; picsum.photos gives free sample photos for practice. Links are inactive in the preview so you do not lose your work. Test them in your downloaded page.',
  question:'What is an image’s alt text for?',options:['Describing it for people who cannot see it','Making it load faster'],answer:0,
  explain:'alt describes the image for screen readers, and it appears if the image cannot load.'},
 {title:'Style with CSS',session:1,tab:'css',source:'Styling_the_content',
  intro:'Your HTML stays the same. A separate stylesheet changes how the page looks.',
  learn:'CSS lives in its own file, style.css, connected to the page by <link rel="stylesheet" href="style.css"> in the head. A rule selects elements, then sets properties: in h1 { color: navy; }, h1 is the selector, color is the property, and navy is the value. Padding adds room inside a box; margin adds space outside it.',
- fields:[['headingColor','My heading color','color','#000080'],['bgColor','My background color','color','#edf4fa']],
- tasks:['Pick a heading color and a background color below and watch the CSS change. Then find each value in the CSS tab.','Choose a font-family that suits your subject.','Change section padding and margin-bottom, run the preview, and explain what moved.'],
+ tasks:['Open the CSS tab. Change the heading color and the body background-color.','Choose a font-family that suits your subject.','Change section padding and margin-bottom, run the preview, and explain what moved.'],
  hint:'Change existing values instead of pasting everything. Spacing needs units, such as px. Download my website saves your CSS as style.css and links it from your page, just like a real website.',
  question:'In color: navy;, which part is the property?',options:['navy','color'],answer:1,
  explain:'color is the property. navy is the value assigned to it.'},
@@ -198,8 +195,7 @@ const lessons=[
 {title:'Professional design',session:1,tab:'css',source:'Styling_the_content',
  intro:'Professional pages feel calm because they follow a few consistent rules.',
  learn:'Visual hierarchy makes the most important thing the biggest and boldest. A type scale uses a few related sizes, not many random ones. A consistent palette uses one main color, one accent, and readable neutrals, stored as CSS variables. display: flex lays items out in a row that can wrap on small screens.',
- fields:[['accent','My accent color','color','#ff7a00']],
- tasks:['Pick an accent color below, run the preview, and click your heading to see it. Ask Xavier or your buddy if it fits your audience.','Define two color variables and use them instead of repeated color values.','Pick three font sizes, then check your page in Wide and Narrow preview.'],
+ tasks:['Ask Xavier or your buddy for one design improvement. Decide if it fits your audience.','Define two color variables and use them instead of repeated color values.','Pick three font sizes, then check your page in Wide and Narrow preview.'],
  hint:'Change one thing, run the preview, and compare. If a suggestion makes text harder to read, undo it.',
  question:'What creates visual hierarchy?',options:['Making every heading the same size','Making the most important content stand out most'],answer:1,
  explain:'Hierarchy guides the eye: size, weight, and color show what matters first.'},
@@ -565,28 +561,7 @@ if(!state.byStep||typeof state.byStep!=='object'){
  const own=state.html!==originalHTML||state.css!==originalCSS||state.js!==originalJS;
  state.byStep=own?{[state.current]:{html:state.html,css:state.css,js:state.js}}:{};
 }
-// Puts the student's own answers from "Your turn" into the example code of every step.
-function personal(c){
- const n=state.notes,txt=k=>(n[k]||'').trim(),col=k=>/^#[0-9a-f]{6}$/i.test(n[k]||'')?n[k]:'';
- const cm=v=>v.replace(/--/g,'- -'),swap=(str,a,b)=>b?str.split(a).join(b):str;
- let {html,css,js}=c;
- if(txt('audience'))html=swap(html,'Audience: my classmates and new friends','Audience: '+cm(txt('audience')));
- if(txt('purpose'))html=swap(html,'Purpose: help them get to know me','Purpose: '+cm(txt('purpose')));
- const parts=txt('content').split(',').map(x=>x.trim()).filter(Boolean);
- ['About me','My hobbies','My projects'].forEach((d,k)=>{if(parts[k])html=swap(html,`${k+1}. ${d} -->`,`${k+1}. ${cm(parts[k])} -->`);});
- if(parts[1])html=swap(html,'<h2>My hobbies</h2>',`<h2>${esc(parts[1])}</h2>`);
- if(parts[2])html=swap(html,'<h2>My projects</h2>',`<h2>${esc(parts[2])}</h2>`);
- if(txt('nickname')){html=swap(html,"Hi, I'm Sam</h1>",`Hi, I'm ${esc(txt('nickname'))}</h1>`);html=swap(html,'Made by Sam,',`Made by ${esc(txt('nickname'))},`);}
- if(txt('intro'))html=swap(html,"<p>I'm in grade 8. I love music, soccer, and making things with code.</p>",`<p>${esc(txt('intro'))}</p>`);
- const hob=txt('hobbies').split(',').map(x=>x.trim()).filter(Boolean);
- ['Playing guitar','Soccer on weekends','Learning to code'].forEach((d,k)=>{if(hob[k])html=swap(html,`<li>${d}</li>`,`<li>${esc(hob[k])}</li>`);});
- if(txt('project'))html=swap(html,"This year I'm building my first website. Here is a photo from my favorite hike.",esc(txt('project')));
- if(col('headingColor')){css=swap(css,'color: navy;',`color: ${col('headingColor')};`);css=swap(css,'--main: #1f3a93;',`--main: ${col('headingColor')};`);}
- if(col('bgColor'))css=swap(css,'  background-color: #edf4fa;\n}',`  background-color: ${col('bgColor')};\n}`);
- if(col('accent'))css=swap(css,'--accent: #ff7a00;',`--accent: ${col('accent')};`);
- return {html,css,js,note:c.note};
-}
-const codeFor=i=>state.byStep[i]||personal(steps[i]);
+const codeFor=i=>state.byStep[i]||steps[i];
 function loadEditor(i){const c=codeFor(i);for(const t of ['html','css','js']){state[t]=c[t];const box=$(t+'-code');if(box)box.value=c[t];}}
 loadEditor(state.current);
 function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true;$('save-status').textContent='Saved in this browser';$('save-status').dataset.state='ok';}catch{storageOK=false;$('save-status').textContent='Browser saving unavailable — download your work';$('save-status').dataset.state='error';}}
@@ -597,7 +572,7 @@ function nav(justFilled=-1){
 }
 // The example website at this step: tabs for HTML, CSS, and JS, with new lines highlighted.
 function stepCode(){
- const i=state.current,now=personal(steps[i]),before=i?personal(steps[i-1]):{html:'',css:'',js:''};
+ const i=state.current,now=steps[i],before=steps[i-1]||{html:'',css:'',js:''};
  const langs=['html','css','js'].filter(t=>newLines(before[t],now[t]).some(x=>x.added));
  if(!langs.includes(stepTab))stepTab=langs[0]||'html';
  // Show only the new lines, with a quiet "…" where unchanged code is skipped.
@@ -606,15 +581,14 @@ function stepCode(){
  return `<section class="stepcode" aria-labelledby="stepcode-title"><div class="stepcode-head"><h3 id="stepcode-title">${i===0?'Code at step 1':`New code in step ${i+1}`}</h3><div class="tabs" role="group" aria-label="Changed code">${langs.map(t=>`<button data-step-tab="${t}" aria-pressed="${t===stepTab}"><span class="swatch fam-${t}" aria-hidden="true"></span>${t.toUpperCase()}</button>`).join('')}</div></div><p class="stepcode-note">${esc(now.note)}</p><pre class="snippet stepcode-code" tabindex="0" aria-label="New ${stepTab.toUpperCase()} in step ${i+1}"><code>${lines}</code></pre><div class="stepcode-foot"><span>${edited?'The editor shows your own version of this step.':`The editor holds the full code for step ${i+1}. Change it to make it yours.`}</span>${edited?`<button id="step-load">Restore the step ${i+1} example</button>`:''}</div></section>`;
 }
 const firstChanged=i=>{const b=steps[i-1]||{html:'',css:'',js:''},t=lessons[i].tab;return newLines(b[t],steps[i][t]).some(x=>x.added)?t:['html','css','js'].find(k=>newLines(b[k],steps[i][k]).some(x=>x.added))||t;};
-function scrollToNew(){const first=document.querySelector('.stepcode-code .add');if(first)first.closest('pre').scrollTop=Math.max(0,first.offsetTop-24);}
 function render(focus=false){
  const l=lessons[state.current];nav();
  const ans=state.answers[state.current],quizClass=ans===undefined?'':ans===l.answer?'is-ok':'is-retry';
  $('session-label').textContent=`Session ${l.session} · ${sessions[l.session].name}`;$('session-label').className=`session-chip fam-${sessions[l.session].fam}`;
  $('lesson-elements').innerHTML=elements.filter(e=>e.lesson===state.current).map((e,k)=>`<li style="--k:${k}" class="tile fam-${e.fam}${state.done.includes(state.current)?' is-collected':''}">${icon('check','tile-check')}${codeName(e)?`<code class="tile-name">${esc(e.name).replace(/-/g,'-<wbr>').replace(/([a-z])([A-Z])/g,'$1<wbr>$2')}</code>`:`<span class="tile-name">${esc(e.name)}</span>`}<span class="tile-def">${esc(e.def)}</span></li>`).join('');
  $('lesson-count').textContent=`Lesson ${state.current+1} of ${lessons.length}`;$('lesson-title').textContent=l.title;
- $('lesson-body').innerHTML=`<p class="intro">${esc(l.intro)}</p><h3>The idea</h3><p>${esc(l.learn)}</p>${l.dos?`<div class="dodont"><div class="do"><h3>${icon('check')}Do</h3><ul>${l.dos.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div><div class="dont"><h3>${icon('close')}Don’t</h3><ul>${l.donts.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div></div>`:''}${(l.prompts||[]).map((p,k)=>`<div class="prompt-card"><div class="prompt-head"><h3>Copy-and-paste prompt: ${esc(p.label)}</h3><button data-copy="${k}">Copy prompt</button></div><pre class="snippet"><code>${esc(p.text).replace(/\[[^\]]+\]/g,m=>`<mark>${m}</mark>`)}</code></pre></div>`).join('')}${stepCode()}<h3>Your turn</h3><ol class="task-list">${l.tasks.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${(l.fields||[]).map(([id,label,kind,example])=>`<label class="field-label" for="${id}">${esc(label)}</label>${kind==='color'?`<input type="color" class="color-field" id="${id}" data-note="${id}" value="${esc(state.notes[id]||example)}">`:`<input type="text" id="${id}" data-note="${id}" value="${esc(state.notes[id]||'')}" maxlength="500"${example?` placeholder="For example: ${esc(example)}"`:''}>`}`).join('')}${(l.fields||[]).length&&!state.byStep[state.current]?'<p class="field-note">Your answers go straight into the code on the right.</p>':''}${l.checks?`<div class="checklist">${l.checks.map((c,i)=>{const k=state.current*10+i;return `<label><input type="checkbox" data-check="${k}" ${state.checks.includes(k)?'checked':''}>${esc(c)}</label>`;}).join('')}</div>`:''}<details><summary>${icon('chevron')}Need a hint?</summary><p class="hint">${esc(l.hint)}</p></details><details ${ans!==undefined?'open':''}><summary>${icon('chevron')}Quick understanding check</summary><p>${esc(l.question)}</p><div class="utility">${l.options.map((o,i)=>`<button data-answer="${i}" aria-pressed="${ans===i}">${esc(o)}</button>`).join('')}</div><p id="quiz-result" role="status" class="hint quiz-result ${quizClass}">${ans===undefined?'':ans===l.answer?'Correct. '+esc(l.explain):'Try again. '+esc(l.explain)}</p></details>`;
- scrollToNew();
+ $('lesson-body').innerHTML=`<p class="intro">${esc(l.intro)}</p><h3>The idea</h3><p>${esc(l.learn)}</p>${l.dos?`<div class="dodont"><div class="do"><h3>${icon('check')}Do</h3><ul>${l.dos.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div><div class="dont"><h3>${icon('close')}Don’t</h3><ul>${l.donts.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div></div>`:''}${(l.prompts||[]).map((p,k)=>`<div class="prompt-card"><div class="prompt-head"><h3>Copy-and-paste prompt: ${esc(p.label)}</h3><button data-copy="${k}">Copy prompt</button></div><pre class="snippet"><code>${esc(p.text).replace(/\[[^\]]+\]/g,m=>`<mark>${m}</mark>`)}</code></pre></div>`).join('')}${stepCode()}<h3>Your turn</h3><ol class="task-list">${l.tasks.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${(l.fields||[]).map(([id,label])=>`<label class="field-label" for="${id}">${esc(label)}</label><input type="text" id="${id}" data-note="${id}" value="${esc(state.notes[id]||'')}" maxlength="500">`).join('')}${l.checks?`<div class="checklist">${l.checks.map((c,i)=>{const k=state.current*10+i;return `<label><input type="checkbox" data-check="${k}" ${state.checks.includes(k)?'checked':''}>${esc(c)}</label>`;}).join('')}</div>`:''}<details><summary>${icon('chevron')}Need a hint?</summary><p class="hint">${esc(l.hint)}</p></details><details ${ans!==undefined?'open':''}><summary>${icon('chevron')}Quick understanding check</summary><p>${esc(l.question)}</p><div class="utility">${l.options.map((o,i)=>`<button data-answer="${i}" aria-pressed="${ans===i}">${esc(o)}</button>`).join('')}</div><p id="quiz-result" role="status" class="hint quiz-result ${quizClass}">${ans===undefined?'':ans===l.answer?'Correct. '+esc(l.explain):'Try again. '+esc(l.explain)}</p></details>`;
+ const first=document.querySelector('.stepcode-code .add');if(first)first.closest('pre').scrollTop=Math.max(0,first.offsetTop-24);
  const label=l.source==='Styling_the_content'?'CSS guide':l.source==='Creating_the_content'?'HTML guide':l.source==='Adding_interactivity'?'JavaScript guide':l.source?'planning guide':'beginner guide';
  $('source').innerHTML=`<span>Learning source: <a href="${base+(l.source?'/'+l.source:'')}" target="_blank" rel="noopener">MDN ${label}${icon('external')}<span class="sr-only"> (opens in a new tab)</span></a>. Original workshop exercises; not an MDN course or endorsement.</span><span class="try-it">Try your code: <a href="../playground/index.html" target="_blank" rel="noopener">open the code playground${icon('external')}<span class="sr-only"> (opens in a new tab)</span></a> and choose “Use my workshop code”.</span>`;
  $('previous').disabled=state.current===0;$('next').disabled=state.current===lessons.length-1;syncComplete();$('feedback').textContent='';if(focus)$('lesson-title').focus();
@@ -672,10 +646,7 @@ function checkCode(){
 function openDialog(title,html){$('dialog-title').textContent=title;$('dialog-body').innerHTML=html;$('help-dialog').showModal();}
 const goTo=i=>{state.current=i;stepTab=firstChanged(i);loadEditor(i);save();render(true);switchCode(lessons[i].tab);run();};
 $('lesson-nav').addEventListener('click',e=>{const b=e.target.closest('[data-lesson]');if(b)goTo(Number(b.dataset.lesson));});
-let liveTimer=0;
-$('lesson-body').addEventListener('input',e=>{if(!e.target.dataset.note)return;state.notes[e.target.dataset.note]=e.target.value;save();
- // While the student has not edited this step's code by hand, their answers flow straight into the editor and preview.
- if(state.byStep[state.current])return;clearTimeout(liveTimer);liveTimer=setTimeout(()=>{loadEditor(state.current);run();const box=document.querySelector('.stepcode');if(box){box.outerHTML=stepCode();scrollToNew();}$('preview-status').textContent='Updated from your answers';},250);});
+$('lesson-body').addEventListener('input',e=>{if(e.target.dataset.note){state.notes[e.target.dataset.note]=e.target.value;save();}});
 $('lesson-body').addEventListener('change',e=>{if(e.target.dataset.check!==undefined){const n=Number(e.target.dataset.check);state.checks=state.checks.filter(v=>v!==n);if(e.target.checked)state.checks.push(n);save();}});
 $('lesson-body').addEventListener('click',e=>{const st=e.target.closest('[data-step-tab]');if(st){stepTab=st.dataset.stepTab;const open=[...document.querySelectorAll('#lesson-body details')].map(d=>d.open);render();document.querySelectorAll('#lesson-body details').forEach((d,k)=>d.open=open[k]);document.querySelector(`[data-step-tab="${stepTab}"]`).focus();return;}
  if(e.target.closest('#step-load')){loadStep();return;}
