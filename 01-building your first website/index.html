@@ -337,11 +337,18 @@ section {
   padding: 24px;
   margin-bottom: 20px;
 }`;
-const css5=css4+`
+// Step 5: clicking the heading toggles .fun; the transition animates the change both ways.
+const fun5=`h1 {
+  display: inline-block;
+  cursor: pointer;
+  transition: color 0.4s, transform 0.4s;
+}
 
 .fun {
   color: tomato;
+  transform: rotate(-4deg) scale(1.15);
 }`;
+const css5=css4+'\n\n'+fun5;
 const body6=`body {
   font-family: Georgia, serif;
   background-color: #edf4fa;
@@ -366,8 +373,8 @@ const section8=`section {
   padding: 24px;
   margin-bottom: 20px;
 }`;
-const css7=[body6,'','h1, h2 {\n  color: navy;\n}','',section6,'',img7,'','.fun {\n  color: tomato;\n}'].join('\n');
-const css8=[body6,'','h1, h2 {\n  color: navy;\n}','',section8,'',img7,'','.fun {\n  color: tomato;\n}'].join('\n');
+const css7=[body6,'','h1, h2 {\n  color: navy;\n}','',section6,'',img7,'',fun5].join('\n');
+const css8=[body6,'','h1, h2 {\n  color: navy;\n}','',section8,'',img7,'',fun5].join('\n');
 const root9=`:root {
   --main: #1f3a93;
   --accent: #ff7a00;
@@ -387,7 +394,7 @@ li {
   padding: 4px 12px;
   border-radius: 999px;
 }`;
-const css9parts=[root9,'',body6,'',type9,'',section8,'',list9,'',img7,'','.fun {\n  color: var(--accent);\n}'];
+const css9parts=[root9,'',body6,'',type9,'',section8,'',list9,'',img7,'',fun5.replace('tomato','var(--accent)')];
 const css9=css9parts.join('\n');
 const dark10=`.dark {
   background: #1c2333;
@@ -425,7 +432,7 @@ const steps=[
  {html:h2,css:noCSS,js:noJS,note:'The placeholders became real content: a header that says hello with an h1 and an introduction, and a section listing hobbies.'},
  {html:h3,css:noCSS,js:noJS,note:'A projects section adds a photo with alt text and a link with descriptive words.'},
  {html:h3,css:css4,js:noJS,note:'The HTML did not change. Three CSS rules set the font, background, heading color, and section spacing.'},
- {html:h3,css:css5,js:js5,note:'Three lines of JavaScript find the h1, wait for a click, and toggle the .fun class that CSS colors.'},
+ {html:h3,css:css5,js:js5,note:'Three lines of JavaScript find the h1, wait for a click, and toggle the .fun class. A CSS transition turns that change into a smooth spin-and-grow animation.'},
  {html:h3,css:css7,js:js5,note:'Debugging with AI: it explained why the image could overflow a phone. We kept one img rule we can explain.'},
  {html:h3,css:css8,js:js5,note:'The prompt asked to make sections easier to scan. We kept one change: white cards with rounded corners.'},
  {html:h3,css:css9,js:js5,note:'Two color variables, three font sizes, and a flex row of interests give the page a calm, consistent design.'},
