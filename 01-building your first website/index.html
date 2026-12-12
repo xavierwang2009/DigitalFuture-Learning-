@@ -36,18 +36,7 @@
   <div class="brand"><span class="brand-tile" aria-hidden="true"><small>01</small>Wb</span><span class="brand-name">Website workshop</span></div>
   <p class="tagline">Two sessions. One website.<br>Build something that is yours.</p>
   <nav id="lesson-nav" aria-label="Workshop lessons"></nav>
-  <section class="ptable-wrap" aria-labelledby="table-title">
-    <div class="ptable-head"><h2 id="table-title">Your table</h2><span id="element-count">0 of 40 elements</span></div>
-    <ul class="ptable" id="ptable" aria-label="Your table, by lesson. Use arrow keys to move between elements."></ul>
-    <ul class="legend" aria-label="Element families">
-      <li><span class="swatch fam-html"></span>HTML structure</li>
-      <li><span class="swatch fam-css"></span>CSS style</li>
-      <li><span class="swatch fam-js"></span>JavaScript behavior</li>
-      <li><span class="swatch fam-ai"></span>AI skills</li>
-      <li><span class="swatch fam-plan"></span>Plan &amp; test</li>
-    </ul>
-    <div class="progress-wrap"><p id="progress-label">0 of 11 lessons complete</p><progress id="progress" class="sr-only" max="11" value="0" aria-labelledby="progress-label"></progress></div>
-  </section>
+  <div class="progress-wrap"><p id="progress-label">0 of 11 lessons complete</p><progress id="progress" class="sr-only" max="11" value="0" aria-labelledby="progress-label"></progress></div>
   <div class="sidebar-bottom">
     <button id="facilitator" class="full-width"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>Xavier’s session notes</button>
     <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website" target="_blank" rel="noopener">MDN beginner guide<svg class="i" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
@@ -461,7 +450,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const key='xavier-first-website-v2',oldKey='xavier-first-website-v1';
 // The editor shows the example code of the current step; a student's edits are kept per step in byStep.
 const fresh=()=>({html:steps[0].html,css:steps[0].css,js:steps[0].js,current:0,done:[],answers:{},notes:{},checks:[],byStep:{},lessons11:true});
-let state=fresh(),storageOK=true,tableFocus=0,currentTab='html',stepTab='html';
+let state=fresh(),storageOK=true,currentTab='html',stepTab='html';
 try{
  const saved=JSON.parse(localStorage.getItem(key));
  if(saved&&typeof saved.html==='string'&&typeof saved.css==='string'&&typeof saved.js==='string'&&Number.isInteger(saved.current)&&saved.current>=0&&saved.current<12&&Array.isArray(saved.done)&&saved.answers&&typeof saved.answers==='object'&&saved.notes&&typeof saved.notes==='object'&&Array.isArray(saved.checks))state=saved;
@@ -493,8 +482,6 @@ function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=tr
 
 function nav(justFilled=-1){
  $('lesson-nav').innerHTML=[1,2].map(session=>`<p class="group-label"><span class="swatch fam-${sessions[session].fam}" aria-hidden="true"></span>Session ${session} · ${sessions[session].name}</p>`+lessons.map((l,i)=>l.session!==session?'':`<button class="lesson-link ${state.done.includes(i)?'done':''}" data-lesson="${i}" ${i===state.current?'aria-current="step"':''}><span class="step-dot" aria-hidden="true">${i+1}</span><span>${esc(l.title)}${state.done.includes(i)?'<span class="sr-only"> · done</span>':''}</span>${state.done.includes(i)?icon('check','done-mark'):''}</button>`).join('')).join('');
- $('ptable').innerHTML=lessons.map((l,i)=>`<li class="pt-col${i===state.current?' is-current':''}"><span class="pt-group" aria-hidden="true">${i+1}</span><ul class="pt-tiles" aria-label="Lesson ${i+1}">${elements.filter(e=>e.lesson===i).map((e,k)=>`<li class="pt-tile fam-${e.fam}${state.done.includes(i)?' is-filled':''}${justFilled===i?' just-filled':''}" style="--k:${k}" tabindex="${e.n-1===tableFocus?0:-1}" data-tip="${esc(e.name)} · ${esc(e.def)}"><span aria-hidden="true">${esc(e.sym)}</span><span class="sr-only">${esc(e.name)}: ${esc(e.def)}${state.done.includes(i)?', collected':', not collected yet'}</span></li>`).join('')}</ul></li>`).join('');
- $('element-count').textContent=`${elements.filter(e=>state.done.includes(e.lesson)).length} of ${elements.length} elements`;
  $('progress').max=lessons.length;$('progress').value=state.done.length;$('progress-label').textContent=`${state.done.length} of ${lessons.length} lessons complete`;
 }
 // The example website at this step: tabs for HTML, CSS, and JS, with new lines highlighted.
@@ -571,12 +558,6 @@ function checkCode(){
  $('feedback').innerHTML='<strong>Basic code check</strong><ul>'+list.map(r=>`<li class="${r.ok?'found':'try'}">${icon(r.ok?'check':'alert')}<span>${esc(r.text)}</span></li>`).join('')+'</ul><p>This is not a full validator. Check your preview, test with the keyboard, and ask a buddy to review it.</p>';
 }
 function openDialog(title,html){$('dialog-title').textContent=title;$('dialog-body').innerHTML=html;$('help-dialog').showModal();}
-// Your table: one tab stop, arrow keys move between elements (left/right through the table, up/down within a lesson).
-$('ptable').addEventListener('keydown',e=>{const tiles=[...$('ptable').querySelectorAll('.pt-tile')],i=tiles.indexOf(document.activeElement);if(i<0)return;let j=i;
- if(e.key==='ArrowRight')j=Math.min(i+1,tiles.length-1);else if(e.key==='ArrowLeft')j=Math.max(i-1,0);
- else if(e.key==='ArrowDown'||e.key==='ArrowUp'){const col=elements.filter(x=>x.lesson===elements[i].lesson),k=col.indexOf(elements[i])+(e.key==='ArrowDown'?1:-1);if(col[k])j=col[k].n-1;}
- else if(e.key==='Home')j=0;else if(e.key==='End')j=tiles.length-1;else return;
- e.preventDefault();tiles[i].tabIndex=-1;tiles[j].tabIndex=0;tableFocus=j;tiles[j].focus();});
 const goTo=i=>{state.current=i;stepTab=firstChanged(i);loadEditor(i);save();render(true);switchCode(lessons[i].tab);run();};
 $('lesson-nav').addEventListener('click',e=>{const b=e.target.closest('[data-lesson]');if(b)goTo(Number(b.dataset.lesson));});
 $('lesson-body').addEventListener('input',e=>{if(e.target.dataset.note){state.notes[e.target.dataset.note]=e.target.value;save();}});

@@ -48,7 +48,7 @@ All tokens live in `:root` in `style.css`.
 
 ## Signature: Periodic Table of the Web
 - Each lesson shows its elements as raised tiles: a number, a symbol in its family colour, the name, and a definition. When a lesson is marked complete, its tiles press into the surface one after another (110ms stagger) and a check appears.
-- "Your table" in the rail has 37 small tiles in a 6-column grid, one column per lesson. It has one tab stop, arrow-key movement, and a tooltip on hover or focus.
+- The rail shows the lessons and a "N of 11 lessons complete" line; the earlier "Your table" grid was removed (Dec 2026).
 
 ## Playground
 - `../playground/index.html` (repo-level, shared by all lectures) links this stylesheet and reuses the same tokens: an editor panel (HTML/CSS/JS tabs, Auto-run), a preview panel with Phone 375 / Tablet 768 / Desktop widths, and an inset console.

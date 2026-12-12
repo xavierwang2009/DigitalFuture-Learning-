@@ -382,7 +382,7 @@ button[aria-pressed="true"] { box-shadow: var(--in-sm); color: var(--accent-dark
 }
 .legend li { display: flex; align-items: center; gap: 6px; }
 
-.progress-wrap { margin-top: 12px; }
+.progress-wrap { margin-top: 18px; padding: 0 12px; color: var(--ink-2); }
 .progress-wrap p { margin: 0; font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
 
 .sidebar-bottom { margin-top: 26px; }
