@@ -58,3 +58,8 @@ All tokens live in `:root` in `style.css`.
 - 800px: top bar and menu, single column, smaller shadows.
 - 480px: three tiles per row.
 - Reduced motion turns transitions off.
+
+## Example code at each step
+- `steps[]` in `index.html` holds the full HTML, CSS, and JS of one example site ("A page about drawing") after each of the 12 lessons; each step only adds what that lesson teaches.
+- Opening a lesson loads that step's code into the editor and runs the preview. A student's edits are kept per step (`byStep` in saved state); "Restore the step N example" puts the example back.
+- The lesson shows only the new lines of the step ("New code in step N"), tinted green, with tabs for the languages that changed.

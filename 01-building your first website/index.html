@@ -178,7 +178,6 @@ const lessons=[
 {title:'Headings, paragraphs & lists',session:1,tab:'html',source:'Creating_the_content',
  intro:'The words between the tags are yours. Start with a heading, an introduction, and a list.',
  learn:'An element usually has an opening tag, content, and a closing tag. In <h1>Hello!</h1>, h1 marks the main heading. Use one h1 for the page title, h2 for section headings, p for paragraphs, and a ul with one li for each list item. Headings describe structure, not just text size.',
- snippet:'<h1>A page about drawing</h1>\n<p>I enjoy turning everyday things into sketches.</p>\n<ul>\n  <li>Pencil portraits</li>\n  <li>Comic strips</li>\n</ul>',
  tasks:['Replace “My first website” with your own title.','Rewrite the introduction in two sentences. Keep the opening and closing tags.','Replace the three list items, press Run preview, and point to the code behind each change.'],
  hint:'Keep the angle brackets and the slash in </h1>. The editor holds the visible body of your page; the download adds <!doctype html>, head, title, and body around it.',
  question:'Which element belongs directly inside a ul list?',options:['li','p'],answer:0,
@@ -186,7 +185,6 @@ const lessons=[
 {title:'Links, images & sections',session:1,tab:'html',source:'Creating_the_content',
  intro:'Group related content into sections, then add a link and an image that help your visitor.',
  learn:'A section groups one topic and starts with an h2. An anchor, a, creates a link: its href holds the destination. An img shows a picture: src holds the image address and alt describes it for people who cannot see it. img has no closing tag.',
- snippet:'<section>\n  <h2>My project</h2>\n  <p>A gallery of my favorite sketches.</p>\n  <img src="https://picsum.photos/400/240" alt="A sample landscape photo">\n  <a href="https://developer.mozilla.org/">Explore MDN web guides</a>\n</section>',
  tasks:['Before </main>, add a section with an h2 and a paragraph about a project or goal.','Add one image with an alt description that says what it shows.','Add one link with descriptive words instead of “click here.”'],
  hint:'Only use images you have permission to use; picsum.photos gives free sample photos for practice. Links are inactive in the preview so you do not lose your work. Test them in your downloaded page.',
  question:'What is an image’s alt text for?',options:['Describing it for people who cannot see it','Making it load faster'],answer:0,
@@ -194,7 +192,6 @@ const lessons=[
 {title:'Style with CSS',session:1,tab:'css',source:'Styling_the_content',
  intro:'Your HTML stays the same. A separate stylesheet changes how the page looks.',
  learn:'CSS lives in its own file, style.css, connected to the page by <link rel="stylesheet" href="style.css"> in the head. A rule selects elements, then sets properties: in h1 { color: navy; }, h1 is the selector, color is the property, and navy is the value. Padding adds room inside a box; margin adds space outside it.',
- snippet:'body {\n  font-family: Georgia, serif;\n  background-color: #edf4fa;\n}\n\nh1, h2 {\n  color: navy;\n}\n\nsection {\n  padding: 24px;\n  margin-bottom: 20px;\n}',
  tasks:['Open the CSS tab. Change the heading color and the body background-color.','Choose a font-family that suits your subject.','Change section padding and margin-bottom, run the preview, and explain what moved.'],
  hint:'Change existing values instead of pasting everything. Spacing needs units, such as px. Download my website saves your CSS as style.css and links it from your page, just like a real website.',
  question:'In color: navy;, which part is the property?',options:['navy','color'],answer:1,
@@ -202,7 +199,6 @@ const lessons=[
 {title:'Meet JavaScript',session:1,tab:'js',source:'Adding_interactivity',
  intro:'HTML is the content, CSS is the look, and JavaScript is the behavior: what happens when someone clicks, types, or scrolls.',
  learn:'JavaScript finds an element, then listens for an event. document.querySelector("h1") finds the first h1. addEventListener("click", …) runs code each time it is clicked. classList.toggle("fun") adds a class when it is missing and removes it when it is there, so your CSS can change the look.',
- snippet:'const title = document.querySelector("h1");\n\ntitle.addEventListener("click", () => {\n  title.classList.toggle("fun");\n});\n\n/* Then add this in the CSS tab: */\n.fun { color: tomato; }',
  tasks:['Open the JS tab and type the three JavaScript lines. Add the .fun rule in the CSS tab.','Run the preview and click your heading. Click it again.','Explain to your buddy which line finds, which line listens, and which line changes.'],
  hint:'JavaScript is case-sensitive: querySelector, not queryselector. If something goes wrong, the note under the editor shows the error and its line. Scripts run only inside the preview, and the preview cannot reach the internet.',
  question:'What does addEventListener do?',options:['Waits for an event, such as a click, then runs code','Changes the color of the page'],answer:0,
@@ -210,7 +206,6 @@ const lessons=[
 {title:'Usable on every screen',session:1,tab:'css',source:'Styling_the_content',
  intro:'A website is ready when people can read it and find their way, on a laptop or a phone.',
  learn:'Readable text needs strong contrast and enough line-height. Clear navigation needs headings and links that say where they lead. max-width stops lines from growing too long, and a @media rule changes styles on small screens. An automated check finds some problems; a person finds the rest.',
- snippet:'body {\n  max-width: 720px;\n  margin: 0 auto;\n  line-height: 1.6;\n}\n\n@media (max-width: 500px) {\n  h1 {\n    font-size: 28px;\n  }\n}',
  tasks:['Switch to Narrow preview. Fix anything that is too wide or hard to read.','Run Check my code and read every result, not just the passes.','Ask your buddy to find one thing that is unclear, then fix it and test again.'],
  hint:'Use Tab to move between links and Enter to open one. A fixed width such as 900px can overflow a phone; max-width lets the page shrink.',
  checks:['I can read the text against its background.','My page fits the narrow preview.','My headings and links say where they lead.','I fixed one problem my buddy found.'],
@@ -236,7 +231,6 @@ const lessons=[
 {title:'Professional design',session:2,tab:'css',source:'Styling_the_content',
  intro:'Professional pages feel calm because they follow a few consistent rules.',
  learn:'Visual hierarchy makes the most important thing the biggest and boldest. A type scale uses a few related sizes, not many random ones. A consistent palette uses one main color, one accent, and readable neutrals, stored as CSS variables. display: flex lays items out in a row that can wrap on small screens.',
- snippet:':root {\n  --main: #1f3a93;\n  --accent: #ff7a00;\n}\n\nh1 { font-size: 40px; color: var(--main); }\nh2 { font-size: 24px; color: var(--main); }\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}',
  tasks:['Ask an AI (or Xavier) for one design improvement. Decide if it fits your audience.','Define two color variables and use them instead of repeated color values.','Pick three font sizes, then check your page in Wide and Narrow preview.'],
  hint:'Change one thing, run the preview, and compare. If a suggestion makes text harder to read, undo it.',
  question:'What creates visual hierarchy?',options:['Making every heading the same size','Making the most important content stand out most'],answer:1,
@@ -244,7 +238,6 @@ const lessons=[
 {title:'Add an interaction',session:2,tab:'js',source:'Adding_interactivity',
  intro:'Add one feature that helps your visitor, not just one that moves.',
  learn:'Choose one: expandable project details, a small gallery, or a theme switch. A details element with a summary expands without any JavaScript. A theme switch is a button whose click toggles a class on the body; CSS does the rest. Keep the feature useful, keyboard-friendly, and easy to explain.',
- snippet:'<\!-- HTML -->\n<button id="theme">Switch theme</button>\n\n/* CSS */\n.dark { background: #1c2333; color: white; }\n\n// JavaScript\ndocument.querySelector("#theme")\n  .addEventListener("click", () => {\n    document.body.classList.toggle("dark");\n  });',
  tasks:['Choose one feature: expandable details, a gallery, or a theme switch.','Build it, using your prompt for help, with the HTML, CSS, and JavaScript it needs.','Test it with the mouse and with the keyboard: Tab to it, then press Enter or Space.'],
  hint:'Use a button element for anything people click; it works with the keyboard for free. If nothing happens, read the error note under the editor and check that your id and class names match.',
  question:'Why use a <button> for a theme switch?',options:['It works with the keyboard and screen readers','It is the only element JavaScript can find'],answer:0,
@@ -314,12 +307,178 @@ const elements=[
 ].map(([lesson,sym,name,fam,def],i)=>({n:i+1,lesson,sym,name,fam,def}));
 const codeName=e=>e.fam==='html'||e.fam==='css'||e.fam==='js';
 
+// The example website grows one step per lesson. Each step holds the whole HTML, CSS, and JS at that point;
+// lines that are new since the step before are highlighted in the lesson.
+const plan=`<\!-- My plan
+  Audience: classmates who want to start drawing
+  Purpose: show them an easy way to begin
+-->`;
+const headerHTML=`<header>
+  <h1>A page about drawing</h1>
+  <p>I enjoy turning everyday things into sketches. Here is how you can start too.</p>
+</header>`;
+const headerThemeHTML=`<header>
+  <h1>A page about drawing</h1>
+  <p>I enjoy turning everyday things into sketches. Here is how you can start too.</p>
+  <button id="theme">Switch theme</button>
+</header>`;
+const interestsHTML=`  <section>
+    <h2>What I like to draw</h2>
+    <ul>
+      <li>Pencil portraits</li>
+      <li>Comic strips</li>
+      <li>Buildings in my town</li>
+    </ul>
+  </section>`;
+const projectHTML=`  <section>
+    <h2>My project</h2>
+    <p>A gallery of my favorite sketches.</p>
+    <img src="https://picsum.photos/400/240" alt="A sample landscape photo">
+    <a href="https://developer.mozilla.org/">Explore MDN web guides</a>
+  </section>`;
+const footerHTML=`<footer>
+  <p>Made by Sketchbook Sam, a student in the website workshop.</p>
+</footer>`;
+const h1=[plan,'',`<\!-- 1. Introduction -->`,'',`<\!-- 2. What I like to draw -->`,'',`<\!-- 3. My project -->`].join('\n');
+const h2=[plan,'',headerHTML,'','<main>',interestsHTML,'</main>'].join('\n');
+const h3=[plan,'',headerHTML,'','<main>',interestsHTML,'',projectHTML,'</main>'].join('\n');
+const h10=[plan,'',headerThemeHTML,'','<main>',interestsHTML,'',projectHTML,'</main>'].join('\n');
+const h12=[h10,'',footerHTML].join('\n');
+
+const noCSS='/* Your style rules start in step 4: Style with CSS. */';
+const css4=`body {
+  font-family: Georgia, serif;
+  background-color: #edf4fa;
+}
+
+h1, h2 {
+  color: navy;
+}
+
+section {
+  padding: 24px;
+  margin-bottom: 20px;
+}`;
+const css5=css4+`
+
+.fun {
+  color: tomato;
+}`;
+const body6=`body {
+  font-family: Georgia, serif;
+  background-color: #edf4fa;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+  line-height: 1.6;
+}`;
+const media6=`@media (max-width: 500px) {
+  h1 {
+    font-size: 28px;
+  }
+}`;
+const img7=`/* AI's debugging tip: an image can be wider than a phone. */
+img {
+  max-width: 100%;
+  height: auto;
+}`;
+const section6=`section {
+  padding: 24px;
+  margin-bottom: 20px;
+}`;
+const section8=`section {
+  background-color: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}`;
+const css6=[body6,'','h1, h2 {\n  color: navy;\n}','',section6,'','.fun {\n  color: tomato;\n}','',media6].join('\n');
+const css7=[body6,'','h1, h2 {\n  color: navy;\n}','',section6,'',img7,'','.fun {\n  color: tomato;\n}','',media6].join('\n');
+const css8=[body6,'','h1, h2 {\n  color: navy;\n}','',section8,'',img7,'','.fun {\n  color: tomato;\n}','',media6].join('\n');
+const root9=`:root {
+  --main: #1f3a93;
+  --accent: #ff7a00;
+}`;
+const type9=`h1 { font-size: 40px; color: var(--main); }
+h2 { font-size: 24px; color: var(--main); }`;
+const list9=`ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  background-color: #edf4fa;
+  padding: 4px 12px;
+  border-radius: 999px;
+}`;
+const css9parts=[root9,'',body6,'',type9,'',section8,'',list9,'',img7,'','.fun {\n  color: var(--accent);\n}'];
+const css9=[...css9parts,'',media6].join('\n');
+const dark10=`.dark {
+  background: #1c2333;
+  color: white;
+}`;
+const css10=[...css9parts,'',dark10,'',media6].join('\n');
+const dark11=`/* Compared light and dark: cards and headings were hard to read. */
+.dark section { background-color: #2a3347; }
+.dark li { background-color: #3a4560; }
+.dark h1,
+.dark h2 { color: #ffd27a; }`;
+const css11=[...css9parts,'',dark10,'',dark11,'',media6].join('\n');
+const focus12=`/* Keyboard test: show clearly where Tab is. */
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}`;
+const css12=[...css9parts,'',dark10,'',dark11,'',focus12,'',media6].join('\n');
+
+const noJS='// Your JavaScript starts in step 5: Meet JavaScript.';
+const js5=`const title = document.querySelector("h1");
+
+title.addEventListener("click", () => {
+  title.classList.toggle("fun");
+});`;
+const js10=js5+`
+
+document.querySelector("#theme")
+  .addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+  });`;
+
+const steps=[
+ {html:h1,css:noCSS,js:noJS,note:'Your plan sits at the top of the HTML as a comment. Browsers do not show comments, so the preview stays empty for now.'},
+ {html:h2,css:noCSS,js:noJS,note:'The placeholders became real content: a header with an h1 and an introduction, and a section with a list.'},
+ {html:h3,css:noCSS,js:noJS,note:'A second section adds an image with alt text and a link with descriptive words.'},
+ {html:h3,css:css4,js:noJS,note:'The HTML did not change. Three CSS rules set the font, background, heading color, and section spacing.'},
+ {html:h3,css:css5,js:js5,note:'Three lines of JavaScript find the h1, wait for a click, and toggle the .fun class that CSS colors.'},
+ {html:h3,css:css6,js:js5,note:'The body now has a max-width, line-height, and side padding, and a @media rule shrinks the h1 on phones.'},
+ {html:h3,css:css7,js:js5,note:'Debugging with AI: it explained why the image could overflow a phone. We kept one img rule we can explain.'},
+ {html:h3,css:css8,js:js5,note:'The prompt asked to make sections easier to scan. We kept one change: white cards with rounded corners.'},
+ {html:h3,css:css9,js:js5,note:'Two color variables, three font sizes, and a flex row of interests give the page a calm, consistent design.'},
+ {html:h10,css:css10,js:js10,note:'A theme switch needs all three: a button in HTML, a .dark class in CSS, and a click listener in JavaScript.'},
+ {html:h10,css:css11,js:js10,note:'Comparing light and dark showed hard-to-read cards and headings in dark mode. One focused fix, then test again.'},
+ {html:h12,css:css12,js:js10,note:'Keyboard testing added a visible focus outline. A footer signs the page with a nickname for the showcase.'}
+];
+// Marks which lines of `now` are new compared with `before` (longest common subsequence of lines).
+function newLines(before,now){
+ const a=before.split('\n'),b=now.split('\n'),n=a.length,m=b.length;
+ const t=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)t[i][j]=a[i]===b[j]?t[i+1][j+1]+1:Math.max(t[i+1][j],t[i][j+1]);
+ const added=new Array(m).fill(true);let i=0,j=0;
+ while(i<n&&j<m){if(a[i]===b[j]){added[j]=false;i++;j++;}else if(t[i+1][j]>=t[i][j+1])i++;else j++;}
+ // A blank line counts as new only when it sits inside a block of new lines.
+ return b.map((line,k)=>({line,added:added[k]&&(line.trim()!==''||(added[k-1]&&b[k-1].trim()!==''&&added[k+1]&&b[k+1]?.trim()!==''))}));
+}
+
 const icon=(name,cls='')=>`<svg class="i ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key='xavier-first-website-v2',oldKey='xavier-first-website-v1';
-const fresh=()=>({html:originalHTML,css:originalCSS,js:originalJS,current:0,done:[],answers:{},notes:{},checks:[]});
-let state=fresh(),storageOK=true,tableFocus=0,currentTab='html';
+// The editor shows the example code of the current step; a student's edits are kept per step in byStep.
+const fresh=()=>({html:steps[0].html,css:steps[0].css,js:steps[0].js,current:0,done:[],answers:{},notes:{},checks:[],byStep:{}});
+let state=fresh(),storageOK=true,tableFocus=0,currentTab='html',stepTab='html';
 try{
  const saved=JSON.parse(localStorage.getItem(key));
  if(saved&&typeof saved.html==='string'&&typeof saved.css==='string'&&typeof saved.js==='string'&&Number.isInteger(saved.current)&&saved.current>=0&&saved.current<lessons.length&&Array.isArray(saved.done)&&saved.answers&&typeof saved.answers==='object'&&saved.notes&&typeof saved.notes==='object'&&Array.isArray(saved.checks))state=saved;
@@ -329,6 +488,14 @@ try{
   if(old&&typeof old.html==='string'&&typeof old.css==='string'){state.html=old.html;state.css=old.css;}
  }
 }catch{storageOK=false;}
+if(!state.byStep||typeof state.byStep!=='object'){
+ // Saved by an earlier version: keep the student's own code on the step they were on.
+ const own=state.html!==originalHTML||state.css!==originalCSS||state.js!==originalJS;
+ state.byStep=own?{[state.current]:{html:state.html,css:state.css,js:state.js}}:{};
+}
+const codeFor=i=>state.byStep[i]||steps[i];
+function loadEditor(i){const c=codeFor(i);for(const t of ['html','css','js']){state[t]=c[t];const box=$(t+'-code');if(box)box.value=c[t];}}
+loadEditor(state.current);
 function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true;$('save-status').textContent='Saved in this browser';$('save-status').dataset.state='ok';}catch{storageOK=false;$('save-status').textContent='Browser saving unavailable — download your work';$('save-status').dataset.state='error';}}
 
 function nav(justFilled=-1){
@@ -337,13 +504,25 @@ function nav(justFilled=-1){
  $('element-count').textContent=`${elements.filter(e=>state.done.includes(e.lesson)).length} of ${elements.length} elements`;
  $('progress').max=lessons.length;$('progress').value=state.done.length;$('progress-label').textContent=`${state.done.length} of ${lessons.length} lessons complete`;
 }
+// The example website at this step: tabs for HTML, CSS, and JS, with new lines highlighted.
+function stepCode(){
+ const i=state.current,now=steps[i],before=steps[i-1]||{html:'',css:'',js:''};
+ const langs=['html','css','js'].filter(t=>newLines(before[t],now[t]).some(x=>x.added));
+ if(!langs.includes(stepTab))stepTab=langs[0]||'html';
+ // Show only the new lines, with a quiet "…" where unchanged code is skipped.
+ let gap=false;const lines=newLines(before[stepTab],now[stepTab]).map(({line,added})=>{if(added){gap=false;return `<span class="ln add${/^\s*(<\!--|\/\/|\/\*)/.test(line)?' cm':''}">${esc(line)}</span>`;}if(gap)return '';gap=true;return '<span class="ln skip" aria-hidden="true">…</span>';}).join('');
+ const edited=!!state.byStep[i];
+ return `<section class="stepcode" aria-labelledby="stepcode-title"><div class="stepcode-head"><h3 id="stepcode-title">${i===0?'Code at step 1':`New code in step ${i+1}`}</h3><div class="tabs" role="group" aria-label="Changed code">${langs.map(t=>`<button data-step-tab="${t}" aria-pressed="${t===stepTab}"><span class="swatch fam-${t}" aria-hidden="true"></span>${t.toUpperCase()}</button>`).join('')}</div></div><p class="stepcode-note">${esc(now.note)}</p><pre class="snippet stepcode-code" tabindex="0" aria-label="New ${stepTab.toUpperCase()} in step ${i+1}"><code>${lines}</code></pre><div class="stepcode-foot"><span>${edited?'The editor shows your own version of this step.':`The editor holds the full code for step ${i+1}. Change it to make it yours.`}</span>${edited?`<button id="step-load">Restore the step ${i+1} example</button>`:''}</div></section>`;
+}
+const firstChanged=i=>{const b=steps[i-1]||{html:'',css:'',js:''},t=lessons[i].tab;return newLines(b[t],steps[i][t]).some(x=>x.added)?t:['html','css','js'].find(k=>newLines(b[k],steps[i][k]).some(x=>x.added))||t;};
 function render(focus=false){
  const l=lessons[state.current];nav();
  const ans=state.answers[state.current],quizClass=ans===undefined?'':ans===l.answer?'is-ok':'is-retry';
  $('session-label').textContent=`Session ${l.session} · ${sessions[l.session].name}`;$('session-label').className=`session-chip fam-${sessions[l.session].fam}`;
  $('lesson-elements').innerHTML=elements.filter(e=>e.lesson===state.current).map((e,k)=>`<li style="--k:${k}" class="tile fam-${e.fam}${state.done.includes(state.current)?' is-collected':''}"><span class="tile-n" aria-hidden="true">${e.n}</span>${icon('check','tile-check')}<span class="tile-sym" aria-hidden="true">${esc(e.sym)}</span>${codeName(e)?`<code class="tile-name">${esc(e.name).replace(/-/g,'-<wbr>').replace(/([a-z])([A-Z])/g,'$1<wbr>$2')}</code>`:`<span class="tile-name">${esc(e.name)}</span>`}<span class="tile-def">${esc(e.def)}</span></li>`).join('');
  $('lesson-count').textContent=`Lesson ${state.current+1} of ${lessons.length}`;$('lesson-title').textContent=l.title;
- $('lesson-body').innerHTML=`<p class="intro">${esc(l.intro)}</p><h3>The idea</h3><p>${esc(l.learn)}</p>${l.snippet?`<pre class="snippet"><code>${esc(l.snippet)}</code></pre>`:''}<h3>Your turn</h3><ol class="task-list">${l.tasks.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${(l.fields||[]).map(([id,label])=>`<label class="field-label" for="${id}">${esc(label)}</label><input type="text" id="${id}" data-note="${id}" value="${esc(state.notes[id]||'')}" maxlength="500">`).join('')}${l.checks?`<div class="checklist">${l.checks.map((c,i)=>{const k=state.current*10+i;return `<label><input type="checkbox" data-check="${k}" ${state.checks.includes(k)?'checked':''}>${esc(c)}</label>`;}).join('')}</div>`:''}<details><summary>${icon('chevron')}Need a hint?</summary><p class="hint">${esc(l.hint)}</p></details><details ${ans!==undefined?'open':''}><summary>${icon('chevron')}Quick understanding check</summary><p>${esc(l.question)}</p><div class="utility">${l.options.map((o,i)=>`<button data-answer="${i}" aria-pressed="${ans===i}">${esc(o)}</button>`).join('')}</div><p id="quiz-result" role="status" class="hint quiz-result ${quizClass}">${ans===undefined?'':ans===l.answer?'Correct. '+esc(l.explain):'Try again. '+esc(l.explain)}</p></details>`;
+ $('lesson-body').innerHTML=`<p class="intro">${esc(l.intro)}</p><h3>The idea</h3><p>${esc(l.learn)}</p>${l.snippet?`<h3>Example prompt</h3><pre class="snippet"><code>${esc(l.snippet)}</code></pre>`:''}${stepCode()}<h3>Your turn</h3><ol class="task-list">${l.tasks.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${(l.fields||[]).map(([id,label])=>`<label class="field-label" for="${id}">${esc(label)}</label><input type="text" id="${id}" data-note="${id}" value="${esc(state.notes[id]||'')}" maxlength="500">`).join('')}${l.checks?`<div class="checklist">${l.checks.map((c,i)=>{const k=state.current*10+i;return `<label><input type="checkbox" data-check="${k}" ${state.checks.includes(k)?'checked':''}>${esc(c)}</label>`;}).join('')}</div>`:''}<details><summary>${icon('chevron')}Need a hint?</summary><p class="hint">${esc(l.hint)}</p></details><details ${ans!==undefined?'open':''}><summary>${icon('chevron')}Quick understanding check</summary><p>${esc(l.question)}</p><div class="utility">${l.options.map((o,i)=>`<button data-answer="${i}" aria-pressed="${ans===i}">${esc(o)}</button>`).join('')}</div><p id="quiz-result" role="status" class="hint quiz-result ${quizClass}">${ans===undefined?'':ans===l.answer?'Correct. '+esc(l.explain):'Try again. '+esc(l.explain)}</p></details>`;
+ const first=document.querySelector('.stepcode-code .add');if(first)first.closest('pre').scrollTop=Math.max(0,first.offsetTop-24);
  const label=l.source==='Styling_the_content'?'CSS guide':l.source==='Creating_the_content'?'HTML guide':l.source==='Adding_interactivity'?'JavaScript guide':l.source?'planning guide':'beginner guide';
  $('source').innerHTML=`<span>Learning source: <a href="${base+(l.source?'/'+l.source:'')}" target="_blank" rel="noopener">MDN ${label}${icon('external')}<span class="sr-only"> (opens in a new tab)</span></a>. Original workshop exercises; not an MDN course or endorsement.</span><span class="try-it">Try your code: <a href="../playground/index.html" target="_blank" rel="noopener">open the code playground${icon('external')}<span class="sr-only"> (opens in a new tab)</span></a> and choose “Use my workshop code”.</span>`;
  $('previous').disabled=state.current===0;$('next').disabled=state.current===lessons.length-1;syncComplete();$('feedback').textContent='';if(focus)$('lesson-title').focus();
@@ -405,19 +584,21 @@ $('ptable').addEventListener('keydown',e=>{const tiles=[...$('ptable').querySele
  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){const col=elements.filter(x=>x.lesson===elements[i].lesson),k=col.indexOf(elements[i])+(e.key==='ArrowDown'?1:-1);if(col[k])j=col[k].n-1;}
  else if(e.key==='Home')j=0;else if(e.key==='End')j=tiles.length-1;else return;
  e.preventDefault();tiles[i].tabIndex=-1;tiles[j].tabIndex=0;tableFocus=j;tiles[j].focus();});
-const goTo=i=>{state.current=i;save();render(true);switchCode(lessons[i].tab);};
+const goTo=i=>{state.current=i;stepTab=firstChanged(i);loadEditor(i);save();render(true);switchCode(lessons[i].tab);run();};
 $('lesson-nav').addEventListener('click',e=>{const b=e.target.closest('[data-lesson]');if(b)goTo(Number(b.dataset.lesson));});
 $('lesson-body').addEventListener('input',e=>{if(e.target.dataset.note){state.notes[e.target.dataset.note]=e.target.value;save();}});
 $('lesson-body').addEventListener('change',e=>{if(e.target.dataset.check!==undefined){const n=Number(e.target.dataset.check);state.checks=state.checks.filter(v=>v!==n);if(e.target.checked)state.checks.push(n);save();}});
-$('lesson-body').addEventListener('click',e=>{const b=e.target.closest('[data-answer]');if(!b)return;const l=lessons[state.current],answer=Number(b.dataset.answer);state.answers[state.current]=answer;save();$('quiz-result').textContent=(answer===l.answer?'Correct. ':'Try again. ')+l.explain;$('quiz-result').className='hint quiz-result '+(answer===l.answer?'is-ok':'is-retry');document.querySelectorAll('[data-answer]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.answer)===answer)));});
-for(const t of ['html','css','js']){$(t+'-code').value=state[t];$(t+'-code').addEventListener('input',e=>{state[t]=e.target.value;save();$('preview-status').textContent='Changes ready to run';$('preview-status').dataset.state='stale';});$(t+'-tab').onclick=()=>switchCode(t);}
+$('lesson-body').addEventListener('click',e=>{const st=e.target.closest('[data-step-tab]');if(st){stepTab=st.dataset.stepTab;const open=[...document.querySelectorAll('#lesson-body details')].map(d=>d.open);render();document.querySelectorAll('#lesson-body details').forEach((d,k)=>d.open=open[k]);document.querySelector(`[data-step-tab="${stepTab}"]`).focus();return;}
+ if(e.target.closest('#step-load')){loadStep();return;}
+ const b=e.target.closest('[data-answer]');if(!b)return;const l=lessons[state.current],answer=Number(b.dataset.answer);state.answers[state.current]=answer;save();$('quiz-result').textContent=(answer===l.answer?'Correct. ':'Try again. ')+l.explain;$('quiz-result').className='hint quiz-result '+(answer===l.answer?'is-ok':'is-retry');document.querySelectorAll('[data-answer]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.answer)===answer)));});
+for(const t of ['html','css','js']){$(t+'-code').value=state[t];$(t+'-code').addEventListener('input',e=>{const first=!state.byStep[state.current];state[t]=e.target.value;state.byStep[state.current]={html:state.html,css:state.css,js:state.js};save();if(first)render();$('preview-status').textContent='Changes ready to run';$('preview-status').dataset.state='stale';});$(t+'-tab').onclick=()=>switchCode(t);}
 $('run').onclick=run;$('check').onclick=checkCode;
 $('previous').onclick=()=>{if(state.current>0)goTo(state.current-1);};
 $('next').onclick=()=>{if(state.current<lessons.length-1)goTo(state.current+1);};
 $('complete').onclick=()=>{const i=state.current,adding=!state.done.includes(i);state.done=adding?[...state.done,i]:state.done.filter(x=>x!==i);save();nav(adding?i:-1);syncComplete();document.querySelectorAll('#lesson-elements .tile').forEach(t=>{t.classList.toggle('just-collected',adding);t.classList.toggle('is-collected',adding);});$('feedback').textContent=state.done.includes(i)?'Marked complete by you. Be ready to explain your work to Xavier.':'Completion removed. Keep practicing.';};
 for(const type of ['wide','narrow'])$(type).onclick=()=>{$('preview').classList.toggle('narrow',type==='narrow');$('wide').setAttribute('aria-pressed',String(type==='wide'));$('narrow').setAttribute('aria-pressed',String(type==='narrow'));};
 $('download').onclick=()=>{downloadFiles().forEach(([name,text,type],i)=>setTimeout(()=>{const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);},i*400));$('save-status').textContent='Downloading my-website.html, style.css'+(hasJS()?', and script.js':'');};
-$('reset').onclick=()=>{if(!confirm('Reset all your code, lesson notes, and progress in this browser? Download your website first if you want to keep it.'))return;state=fresh();for(const t of ['html','css','js'])$(t+'-code').value=state[t];switchCode('html');save();render();run();};
+$('reset').onclick=()=>{if(!confirm('Reset all your code, lesson notes, and progress in this browser? Download your website first if you want to keep it.'))return;state=fresh();loadEditor(0);switchCode('html');save();render();run();};
 $('ai-help').onclick=()=>{const n=state.notes;openDialog('Ask for a hint, not a whole website',`<p>No AI account is needed here. Xavier can demonstrate with this prompt, or you can use a tool approved for you.</p><label class="field-label" for="ai-prompt">Select and copy this prompt</label><textarea class="reflection" id="ai-prompt" readonly rows="9">I am learning HTML, CSS, and JavaScript. My current lesson is “${esc(lessons[state.current].title)}”.
 Audience: ${esc(n.audience||'[who visits my page]')}
 Style: [the look I want]
@@ -428,7 +609,9 @@ Give me one hint first, explain why it helps, and ask me to predict the result.<
 $('facilitator').onclick=()=>openDialog('Xavier’s session notes',`<p><strong>10 students · grades 7–11 · two sessions.</strong> Each student owns their page. Use five buddy pairs for checks, with helpers explaining rather than taking over.</p><h3>Session 1 · Website Foundations</h3><p>Plan audience, purpose, and content → headings, paragraphs, and lists → links, images, and sections → CSS in a separate stylesheet → JavaScript’s role → usability on every screen. Outcome: a working page each student can explain and edit.</p><h3>Session 2 · Build with AI</h3><p>How AI helps with design, code, and debugging → writing useful prompts → professional design → one useful interaction → focused iteration → testing and showcase. Outcome: a more polished, interactive page and a repeatable process for improving it with AI.</p><h3>Before class</h3><ul><li>Open this tool on every laptop. Test typing, Run preview, the JS tab, download, and reopening the downloaded files.</li><li>Choose and test the AI tool students may use. This workspace has no AI connection.</li><li>Rehearse one change at a time. Keep demonstrations short and let students build.</li><li>Let students use a nickname, hobby, or fictional profile. No personal photo is required.</li></ul><h3>Check understanding</h3><p>Ask each student to change a heading, explain a CSS rule, explain one line of JavaScript, and show one AI-assisted improvement they understand. Completion marks are self-reported, not test scores. This local tool has no teacher dashboard.</p><h3>If someone finishes early</h3><p>Add a second interaction, a small gallery, or an internal link using an id. Public publishing is outside these two sessions.</p><h3>About the learning source</h3><p>Original exercises organized around <a href="${base}" target="_blank" rel="noopener">MDN’s beginner website guide</a>. Instructional copy is a draft for Xavier to review before teaching.</p>`);
 $('close-dialog').onclick=()=>$('help-dialog').close();
 $('menu-toggle').onclick=()=>{const opened=$('sidebar').classList.toggle('open');$('menu-toggle').setAttribute('aria-expanded',String(opened));};
-render();switchCode(lessons[state.current].tab);run();if(!storageOK){$('save-status').textContent='Browser saving unavailable — download your work';$('save-status').dataset.state='error';}
+// Two clicks: the first asks, the second puts back the example code for this step.
+function loadStep(){const i=state.current,b=$('step-load');if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Lose my changes? Click again';$('feedback').textContent='This replaces your version of this step with the example. Download your website first if you want to keep it.';return;}delete state.byStep[i];loadEditor(i);save();render();run();$('feedback').textContent=`Restored the example code for step ${i+1}.`;}
+stepTab=firstChanged(state.current);render();switchCode(lessons[state.current].tab);run();if(!storageOK){$('save-status').textContent='Browser saving unavailable — download your work';$('save-status').dataset.state='error';}
 </script>
 </body>
 </html>

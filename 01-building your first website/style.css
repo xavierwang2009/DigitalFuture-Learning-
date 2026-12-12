@@ -556,6 +556,21 @@ h1 {
 }
 .snippet code { font-size: inherit; }
 
+/* Code at this step: the example site grows one lesson at a time; new lines are tinted */
+.stepcode { margin: 26px 0 8px; }
+.stepcode-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+#lesson-body .stepcode-head h3 { margin: 0; }
+.stepcode .tabs button { min-height: 34px; padding: 4px 12px; font-size: 13.5px; gap: 6px; }
+.stepcode .tabs .new { font-size: 10.5px; font-weight: 700; color: var(--ok); }
+#lesson-body .stepcode-note { margin: 12px 0 0; font-size: 14.5px; color: var(--ink-2); max-width: none; }
+.stepcode-code { position: relative; max-height: 340px; overflow: auto; padding: 12px 0; white-space: pre; overflow-wrap: normal; }
+.stepcode-code .ln { display: block; min-height: 1.65em; padding: 0 18px; }
+.stepcode-code .ln.add { background: rgba(14, 124, 85, .08); color: #0b4f37; }
+.stepcode-code .ln.cm { color: #3f6d5a; font-weight: 500; }
+.stepcode-code .ln.skip { color: var(--ink-2); padding: 2px 18px; }
+.stepcode-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.stepcode-foot button { min-height: 40px; padding: 8px 14px; font-size: 13.5px; }
+
 .task-list { margin: 8px 0; padding: 0; list-style: none; counter-reset: task; }
 .task-list li {
   counter-increment: task;

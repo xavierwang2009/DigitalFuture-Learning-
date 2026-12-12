@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "01-building your first website/style.css"
+        ],
+        "createdAt": "2026-12-12T02:25:11.244Z",
+        "reason": "Claude: green left gutter marks new lines in a code diff, a standard code-review convention, not a card accent"
+      }
+    ]
+  }
+}
