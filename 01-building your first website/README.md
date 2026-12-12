@@ -2,8 +2,8 @@
 
 A two-session workshop for grades 7–11 by Xavier Wang.
 
-- **Session 1 · Website Foundations:** plan your audience, purpose, and content; build with HTML; style with a separate CSS stylesheet; meet JavaScript.
-- **Session 2 · Build with AI:** use AI tools for design, coding, and debugging; write useful prompts; improve the design; add an interaction; iterate, test, and showcase.
+- **Session 1 · Website Foundations:** plan your audience, purpose, and content; build with HTML; style with a separate CSS stylesheet; meet JavaScript; design it well and add an interaction.
+- **Session 2 · Build with AI:** build with a free AI tool; write clear prompts that ask the AI to check with you; change one thing at a time; add moving cartoons; test and showcase.
 
 **Open the workshop in your browser:**
 https://xavierwang2009.github.io/DigitalFuture-Learning-/01-building%20your%20first%20website/

@@ -36,7 +36,7 @@
   <div class="brand"><span class="brand-tile" aria-hidden="true"><small>01</small>Wb</span><span class="brand-name">Website workshop</span></div>
   <p class="tagline">Two sessions. One website.<br>Build something that is yours.</p>
   <nav id="lesson-nav" aria-label="Workshop lessons"></nav>
-  <div class="progress-wrap"><p id="progress-label">0 of 11 lessons complete</p><progress id="progress" class="sr-only" max="11" value="0" aria-labelledby="progress-label"></progress></div>
+  <div class="progress-wrap"><p id="progress-label">0 of 12 lessons complete</p><progress id="progress" class="sr-only" max="12" value="0" aria-labelledby="progress-label"></progress></div>
   <div class="sidebar-bottom">
     <button id="facilitator" class="full-width"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>Xavier’s session notes</button>
     <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website" target="_blank" rel="noopener">MDN beginner guide<svg class="i" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
@@ -192,49 +192,57 @@ const lessons=[
  hint:'JavaScript is case-sensitive: querySelector, not queryselector. If something goes wrong, the note under the editor shows the error and its line. Scripts run only inside the preview, and the preview cannot reach the internet.',
  question:'What does addEventListener do?',options:['Waits for an event, such as a click, then runs code','Changes the color of the page'],answer:0,
  explain:'It connects an event, such as a click, to the code that should run when it happens.'},
-{title:'How AI can help',session:2,tab:'html',source:'',
- intro:'AI tools can suggest designs, write code, and explain errors. You stay the designer: you decide what to keep.',
- learn:'An AI assistant predicts a helpful answer from your description. It is good at ideas, examples, and spotting mistakes. It can also be wrong, sound overconfident, or rewrite more than you asked. Use it for design ideas, code examples, and debugging, and always test and understand what it gives you. Use only tools approved for you, and never share personal details.',
- tasks:['List one design, one coding, and one debugging question you could ask an AI.','Open Ask AI for a hint and read the example prompt.','Write one rule for yourself, such as “I only keep code I can explain.”'],
- hint:'Xavier will demonstrate an approved AI tool. This workspace does not connect to AI; nothing you type here is sent anywhere.',
- fields:[['aiRule','My rule for using AI']],
- question:'An AI gives you code that works, but you do not understand it. What should you do?',options:['Paste it and move on','Ask it to explain, then test it and explain it yourself'],answer:1,
- explain:'Only keep code you can explain. Ask follow-up questions until you can.'},
-{title:'Write a useful prompt',session:2,tab:'html',source:'',
- intro:'A vague prompt gets a vague answer. Describe your page like a designer briefing a teammate.',
- learn:'A useful prompt names four things: your audience, the style you want, the feature you need, and your constraints, such as “HTML and CSS only” or “change one thing at a time.” Include a small piece of your code, and ask for an explanation, not just an answer.',
- snippet:'My website is a personal page about me, for classmates.\nStyle: friendly and clean, with one bright accent color.\nFeature: make my project section easier to scan.\nConstraints: HTML and CSS only. Change one thing at a time\nand explain each change. Here is my CSS: [paste a small part]',
- tasks:['Write your own prompt with audience, style, feature, and constraints.','Swap prompts with your buddy. Is anything missing or unclear?','Improve your prompt once, then save it in the box below.'],
- hint:'Leave out personal details: no full name, school, address, or photos of yourself. Be specific about what you want and what must not change.',
- fields:[['prompt','My prompt']],
- question:'Which part of a prompt stops the AI from rewriting your whole website?',options:['Constraints','Audience'],answer:0,
- explain:'Constraints set the limits, such as “change one thing at a time.”'},
-{title:'Professional design',session:2,tab:'css',source:'Styling_the_content',
+{title:'Professional design',session:1,tab:'css',source:'Styling_the_content',
  intro:'Professional pages feel calm because they follow a few consistent rules.',
  learn:'Visual hierarchy makes the most important thing the biggest and boldest. A type scale uses a few related sizes, not many random ones. A consistent palette uses one main color, one accent, and readable neutrals, stored as CSS variables. display: flex lays items out in a row that can wrap on small screens.',
- tasks:['Ask an AI (or Xavier) for one design improvement. Decide if it fits your audience.','Define two color variables and use them instead of repeated color values.','Pick three font sizes, then check your page in Wide and Narrow preview.'],
+ tasks:['Ask Xavier or your buddy for one design improvement. Decide if it fits your audience.','Define two color variables and use them instead of repeated color values.','Pick three font sizes, then check your page in Wide and Narrow preview.'],
  hint:'Change one thing, run the preview, and compare. If a suggestion makes text harder to read, undo it.',
  question:'What creates visual hierarchy?',options:['Making every heading the same size','Making the most important content stand out most'],answer:1,
  explain:'Hierarchy guides the eye: size, weight, and color show what matters first.'},
-{title:'Add an interaction',session:2,tab:'js',source:'Adding_interactivity',
+{title:'Add an interaction',session:1,tab:'js',source:'Adding_interactivity',
  intro:'Add one feature that helps your visitor, not just one that moves.',
  learn:'Choose one: expandable project details, a small gallery, or a theme switch. A details element with a summary expands without any JavaScript. A theme switch is a button whose click toggles a class on the body; CSS does the rest. Keep the feature useful, keyboard-friendly, and easy to explain.',
- tasks:['Choose one feature: expandable details, a gallery, or a theme switch.','Build it, using your prompt for help, with the HTML, CSS, and JavaScript it needs.','Test it with the mouse and with the keyboard: Tab to it, then press Enter or Space.'],
+ tasks:['Choose one feature: expandable details, a gallery, or a theme switch.','Build it with the HTML, CSS, and JavaScript it needs.','Test it with the mouse and with the keyboard: Tab to it, then press Enter or Space.'],
  hint:'Use a button element for anything people click; it works with the keyboard for free. If nothing happens, read the error note under the editor and check that your id and class names match.',
  question:'Why use a <button> for a theme switch?',options:['It works with the keyboard and screen readers','It is the only element JavaScript can find'],answer:0,
  explain:'Buttons can be reached with Tab and pressed with Enter or Space, and screen readers announce them.'},
-{title:'Iterate & compare',session:2,tab:'html',source:'',
- intro:'Improving with AI is a loop: ask, review, change one thing, compare.',
- learn:'Read each AI suggestion before you use it. Ask: does it fit my audience, do I understand it, and does it change only what I asked? Make one focused change, run the preview, and compare it with before. Keep a short log so you can explain what improved and why.',
- tasks:['Ask for one improvement and write the suggestion in your own words.','Apply only the part you understand. Run the preview and compare.','Keep it or undo it, and record why below.'],
+{title:'Build with a free AI tool',session:2,tab:'css',source:'',
+ intro:'Free AI chat tools such as ChatGPT, Gemini, Claude, and Microsoft Copilot can help you build your website. You stay the designer: you decide what to keep.',
+ learn:'An AI assistant predicts a helpful answer from what you type. It is great for ideas, code examples, and explaining errors, but it can be wrong or change more than you asked. Work in a simple loop: ask, read the answer, copy only what you understand into the editor, run the preview, and test. Use a tool your school or family allows, and never share personal details such as your full name, school, address, or photos.',
+ tasks:['Open a free AI tool you are allowed to use.','Paste one small part of your CSS and ask: “Explain what each line does.”','Ask why something on your page looks wrong, try its fix, and run the preview.'],
+ hint:'Some free tools need an account or have age rules; check with Xavier or your family. This workspace never sends anything to an AI: you copy and paste yourself.',
+ fields:[['aiRule','My rule for using AI']],
+ question:'An AI gives you code that works, but you do not understand it. What should you do?',options:['Paste it and move on','Ask it to explain, then test it and explain it yourself'],answer:1,
+ explain:'Only keep code you can explain. Ask follow-up questions until you can.'},
+{title:'Write a clear prompt',session:2,tab:'html',source:'',
+ intro:'A vague prompt gets a vague answer. Tell the AI what your page is, what you want, and what it must not change.',
+ learn:'A clear prompt has five parts: what your website is and who it is for, the one thing you want, the look you like, your limits (such as “HTML only” or “do not change anything else”), and a small piece of your code. End with “If anything is unclear, ask me questions before you answer.” Then the AI checks with you instead of guessing.',
+ snippet:'My website is a personal page about me, for classmates.\nI want: a short “Fun facts about me” section.\nLook: friendly and simple, like the rest of my page.\nLimits: HTML only. Do not change anything else.\nHere is my HTML: [paste a small part]\nIf anything is unclear, ask me questions before you answer.',
+ tasks:['Write your own prompt with all five parts.','Send it to your AI tool. If it asks you questions, answer them.','Paste only the new part into your editor, run the preview, and save your prompt below.'],
+ hint:'Leave out personal details: no full name, school, address, or photos of yourself. If the answer is too long, reply “Shorter, please. Only the part I need.”',
+ fields:[['prompt','My prompt']],
+ question:'Why end a prompt with “ask me questions if anything is unclear”?',options:['So the AI checks with you instead of guessing','So the answer is longer'],answer:0,
+ explain:'Questions let you fill in what the AI does not know, so its answer fits your page.'},
+{title:'Change one thing at a time',session:2,tab:'css',source:'',
+ intro:'Improving with AI is a loop: ask for one change, test it, then keep it or undo it.',
+ learn:'Big changes are hard to check. Ask for one change at a time, run the preview, and compare with before. Does it fit your audience, do you understand it, and did it change only what you asked? If something breaks, paste the exact error message into the AI and ask what it means. Keep a short log so you can explain what improved and why.',
+ tasks:['Switch your theme and look for one problem, such as text that is hard to read.','Ask the AI for one fix. Apply it, run the preview, and compare.','Keep it or undo it, and record why below.'],
  hint:'Before a big change, use Download my website so you can go back. If a suggestion breaks something, undo it and ask the AI to explain the error.',
  fields:[['change','One change I made'],['why','Why I kept or undid it']],
  question:'What is a focused change?',options:['Rewriting the whole page at once','Changing one thing, then testing it'],answer:1,
  explain:'Small changes are easy to test, compare, and undo.'},
+{title:'Bring it to life with moving cartoons',session:2,tab:'css',source:'Adding_interactivity',
+ intro:'Finish your site with a cartoon that moves and reacts when someone presses it, built with your AI helper.',
+ learn:'CSS can animate without any JavaScript. @keyframes describes a movement, such as floating up and down, and the animation property plays it on an element. JavaScript adds the reaction: when the cartoon is clicked, it adds a class that plays a jump, and removes that class when the jump ends. A cartoon can be an emoji, a small picture, or shapes drawn with CSS. Some people feel unwell with a lot of motion, so turn animations off when their device asks for less.',
+ snippet:'Add a small cartoon cat to my header that floats up and down.\nWhen someone clicks it, it should jump once.\nUse an emoji, CSS @keyframes, and a few lines of JavaScript.\nMake it a button so it works with the keyboard.\nTurn the motion off for people who prefer less motion.\nExplain each part. If anything is unclear, ask me first.',
+ tasks:['Ask your AI tool for one moving cartoon. Start from the example prompt and make it yours.','Paste the HTML, CSS, and JavaScript into the right tabs and run the preview.','Press the cartoon with the mouse and with the keyboard, then explain which part moves it and which part makes it jump.'],
+ hint:'One or two cartoons are plenty; too much motion is distracting. If nothing moves, check that the class and id names match exactly in your HTML, CSS, and JavaScript.',
+ question:'Which part describes the movement of an animation?',options:['@keyframes','addEventListener'],answer:0,
+ explain:'@keyframes describes the movement, the animation property plays it, and JavaScript can start it when someone clicks.'},
 {title:'Test & showcase',session:2,tab:'html',source:'',
  intro:'Show what you built and, more importantly, what you learned.',
  learn:'Test your page like a visitor: on a narrow screen, with the keyboard, and with a buddy. Download my website saves three files: my-website.html, style.css, and script.js. Keep them in one folder and open the HTML file to view your site. A downloaded file is not online yet; publishing is a separate step.',
- tasks:['Run Check my code and fix one problem it or your buddy finds.','Download your website and open it to confirm everything works.','Give a short tour: your audience, one AI-assisted improvement, and your interaction.'],
+ tasks:['Run Check my code and fix one problem it or your buddy finds.','Download your website and open it to confirm everything works.','Give a short tour: your audience, one AI-assisted improvement, your interaction, and your moving cartoon.'],
  hint:'Your browser may ask permission to download several files; allow it. Progress in this workspace stays on this browser. Discuss public sharing with Xavier and your family.',
  checks:['My page works in the narrow preview.','My interaction works with the keyboard.','I can explain every line I got from AI.','I downloaded my files and opened them.'],
  fields:[['reflection','One thing I can now explain'],['nextGoal','Next I want to learn']],
@@ -263,25 +271,27 @@ const elements=[
  [4,'Qs','querySelector','js','Finds an element'],
  [4,'Ev','addEventListener','js','Waits for an event'],
  [4,'Cl','classList','js','Adds or removes a class'],
- [5,'Ds','design help','ai','Ideas for the look'],
- [5,'Cd','code help','ai','Examples to learn from'],
- [5,'Db','debug help','ai','Explains errors'],
- [6,'Pr','prompt','ai','Your request'],
- [6,'St','style','ai','The look you want'],
- [6,'Ft','feature','ai','What it should do'],
- [6,'Cn','constraints','ai','Limits and rules'],
- [7,'Hi','hierarchy','css','What stands out first'],
- [7,'Va','var(--name)','css','Reusable values'],
- [7,'Fx','display: flex','css','Lays items in a row'],
- [8,'Dt','<details>','html','Expands when opened'],
- [8,'Bt','<button>','html','Something to press'],
- [8,'Tg','toggle','js','Switches a class on and off'],
- [9,'It','iterate','ai','Ask, review, change'],
- [9,'Cp','compare','ai','Before and after'],
+ [5,'Hi','hierarchy','css','What stands out first'],
+ [5,'Va','var(--name)','css','Reusable values'],
+ [5,'Fx','display: flex','css','Lays items in a row'],
+ [6,'Dt','<details>','html','Expands when opened'],
+ [6,'Bt','<button>','html','Something to press'],
+ [6,'Tg','toggle','js','Switches a class on and off'],
+ [7,'Ai','free AI tool','ai','Ideas, code, and explanations'],
+ [7,'Pv','privacy','plan','Keep personal details out'],
+ [7,'Yd','you decide','ai','Keep only what you understand'],
+ [8,'Pr','prompt','ai','What you want, clearly'],
+ [8,'Cn','limits','ai','What must not change'],
+ [8,'Ak','ask me first','ai','The AI checks before guessing'],
+ [9,'Oc','one change','ai','Change, test, compare'],
+ [9,'Ud','undo','ai','Go back if it breaks'],
  [9,'Lg','log','ai','What changed and why'],
- [10,'Ky','keyboard','plan','Tab, Enter, Space'],
- [10,'Sv','save','plan','Your files, downloaded'],
- [10,'Sh','showcase','plan','Explain what improved']
+ [10,'Kf','@keyframes','css','Describes a movement'],
+ [10,'An','animation','css','Plays the movement'],
+ [10,'Rm','less motion','plan','Calm for those who ask'],
+ [11,'Ky','keyboard','plan','Tab, Enter, Space'],
+ [11,'Sv','save','plan','Your files, downloaded'],
+ [11,'Sh','showcase','plan','Explain what improved']
 ].map(([lesson,sym,name,fam,def],i)=>({n:i+1,lesson,sym,name,fam,def}));
 const codeName=e=>e.fam==='html'||e.fam==='css'||e.fam==='js';
 
@@ -320,8 +330,24 @@ const footerHTML=`<footer>
 const h1=[plan,'',`<\!-- 1. About me -->`,'',`<\!-- 2. My hobbies -->`,'',`<\!-- 3. My projects -->`].join('\n');
 const h2=[plan,'',headerHTML,'','<main>',interestsHTML,'</main>'].join('\n');
 const h3=[plan,'',headerHTML,'','<main>',interestsHTML,'',projectHTML,'</main>'].join('\n');
-const h10=[plan,'',headerThemeHTML,'','<main>',interestsHTML,'',projectHTML,'</main>'].join('\n');
-const h12=[h10,'',footerHTML].join('\n');
+const factsHTML=`  <section>
+    <h2>Fun facts about me</h2>
+    <ol>
+      <li>I can play three songs on guitar.</li>
+      <li>My favorite food is dumplings.</li>
+      <li>I have hiked up four mountains.</li>
+    </ol>
+  </section>`;
+const headerCartoonHTML=`<header>
+  <h1>Hi, I'm Sam</h1>
+  <p>I'm in grade 8. I love music, soccer, and making things with code.</p>
+  <button id="theme">Switch theme</button>
+  <button class="cartoon" id="buddy" aria-label="Make the cat jump">🐱</button>
+</header>`;
+const h7=[plan,'',headerThemeHTML,'','<main>',interestsHTML,'',projectHTML,'</main>'].join('\n');
+const h9=[plan,'',headerThemeHTML,'','<main>',interestsHTML,'',projectHTML,'',factsHTML,'</main>'].join('\n');
+const h11=[plan,'',headerCartoonHTML,'','<main>',interestsHTML,'',projectHTML,'',factsHTML,'</main>'].join('\n');
+const h12=[h11,'',footerHTML].join('\n');
 
 const noCSS='/* Your style rules start in step 4: Style with CSS. */';
 const css4=`body {
@@ -373,8 +399,6 @@ const section8=`section {
   padding: 24px;
   margin-bottom: 20px;
 }`;
-const css7=[body6,'','h1, h2 {\n  color: navy;\n}','',section6,'',img7,'',fun5].join('\n');
-const css8=[body6,'','h1, h2 {\n  color: navy;\n}','',section8,'',img7,'',fun5].join('\n');
 const root9=`:root {
   --main: #1f3a93;
   --accent: #ff7a00;
@@ -394,25 +418,52 @@ li {
   padding: 4px 12px;
   border-radius: 999px;
 }`;
-const css9parts=[root9,'',body6,'',type9,'',section8,'',list9,'',img7,'',fun5.replace('tomato','var(--accent)')];
-const css9=css9parts.join('\n');
+const css6=[root9,'',body6,'',type9,'',section8,'',list9,'',fun5.replace('tomato','var(--accent)')].join('\n');
 const dark10=`.dark {
   background: #1c2333;
   color: white;
 }`;
-const css10=[...css9parts,'',dark10].join('\n');
+const css7=[css6,'',dark10].join('\n');
+const css8=[css6,'',img7,'',dark10].join('\n');
 const dark11=`/* Compared light and dark: cards and headings were hard to read. */
 .dark section { background-color: #2a3347; }
 .dark li { background-color: #3a4560; }
 .dark h1,
 .dark h2 { color: #ffd27a; }`;
-const css11=[...css9parts,'',dark10,'',dark11].join('\n');
+const css10=[css8,'',dark11].join('\n');
+const cartoon11=`/* Moving cartoon, built with an AI's help */
+.cartoon {
+  font-size: 48px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+.jump {
+  animation: jump 0.6s ease;
+}
+
+@keyframes jump {
+  50% { transform: translateY(-50px) scale(1.3); }
+}
+
+/* Less motion for people who ask for it */
+@media (prefers-reduced-motion: reduce) {
+  .cartoon { animation: none; }
+}`;
+const css11=[css10,'',cartoon11].join('\n');
 const focus12=`/* Keyboard test: show clearly where Tab is. */
 button:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }`;
-const css12=[...css9parts,'',dark10,'',dark11,'',focus12].join('\n');
+const css12=[css11,'',focus12].join('\n');
 
 const noJS='// Your JavaScript starts in step 5: Meet JavaScript.';
 const js5=`const title = document.querySelector("h1");
@@ -420,12 +471,23 @@ const js5=`const title = document.querySelector("h1");
 title.addEventListener("click", () => {
   title.classList.toggle("fun");
 });`;
-const js10=js5+`
+const js7=js5+`
 
 document.querySelector("#theme")
   .addEventListener("click", () => {
     document.body.classList.toggle("dark");
   });`;
+const js11=js7+`
+
+const buddy = document.querySelector("#buddy");
+
+buddy.addEventListener("click", () => {
+  buddy.classList.add("jump");
+});
+
+buddy.addEventListener("animationend", () => {
+  buddy.classList.remove("jump");
+});`;
 
 const steps=[
  {html:h1,css:noCSS,js:noJS,note:'Your plan sits at the top of the HTML as a comment. Browsers do not show comments, so the preview stays empty for now.'},
@@ -433,12 +495,13 @@ const steps=[
  {html:h3,css:noCSS,js:noJS,note:'A projects section adds a photo with alt text and a link with descriptive words.'},
  {html:h3,css:css4,js:noJS,note:'The HTML did not change. Three CSS rules set the font, background, heading color, and section spacing.'},
  {html:h3,css:css5,js:js5,note:'Three lines of JavaScript find the h1, wait for a click, and toggle the .fun class. A CSS transition turns that change into a smooth spin-and-grow animation.'},
- {html:h3,css:css7,js:js5,note:'Debugging with AI: it explained why the image could overflow a phone. We kept one img rule we can explain.'},
- {html:h3,css:css8,js:js5,note:'The prompt asked to make sections easier to scan. We kept one change: white cards with rounded corners.'},
- {html:h3,css:css9,js:js5,note:'Two color variables, three font sizes, and a flex row of interests give the page a calm, consistent design.'},
- {html:h10,css:css10,js:js10,note:'A theme switch needs all three: a button in HTML, a .dark class in CSS, and a click listener in JavaScript.'},
- {html:h10,css:css11,js:js10,note:'Comparing light and dark showed hard-to-read cards and headings in dark mode. One focused fix, then test again.'},
- {html:h12,css:css12,js:js10,note:'Keyboard testing added a visible focus outline. A footer signs the page with a nickname for the showcase.'}
+ {html:h3,css:css6,js:js5,note:'Two color variables, three font sizes, white cards, and a flex row of hobbies give the page a calm, consistent design.'},
+ {html:h7,css:css7,js:js7,note:'A theme switch needs all three: a button in HTML, a .dark class in CSS, and a click listener in JavaScript.'},
+ {html:h7,css:css8,js:js7,note:'We asked a free AI tool why the photo was too wide on a phone. It suggested one img rule; we tested it and can explain it.'},
+ {html:h9,css:css8,js:js7,note:'The prompt asked for a short fun-facts section, HTML only. The AI asked which facts to use, then we pasted in just that section.'},
+ {html:h9,css:css10,js:js7,note:'One change at a time: dark mode made cards and headings hard to read, so we asked for one fix, tested it, and kept it.'},
+ {html:h11,css:css11,js:js11,note:'A cartoon cat floats with CSS @keyframes. Click it, or press it with the keyboard, and JavaScript makes it jump.'},
+ {html:h12,css:css12,js:js11,note:'Keyboard testing added a visible focus outline. A footer signs the page with a nickname for the showcase.'}
 ];
 // Marks which lines of `now` are new compared with `before` (longest common subsequence of lines).
 function newLines(before,now){
@@ -456,7 +519,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key='xavier-first-website-v2',oldKey='xavier-first-website-v1';
 // The editor shows the example code of the current step; a student's edits are kept per step in byStep.
-const fresh=()=>({html:steps[0].html,css:steps[0].css,js:steps[0].js,current:0,done:[],answers:{},notes:{},checks:[],byStep:{},lessons11:true});
+const fresh=()=>({html:steps[0].html,css:steps[0].css,js:steps[0].js,current:0,done:[],answers:{},notes:{},checks:[],byStep:{},lessons11:true,lessons12b:true});
 let state=fresh(),storageOK=true,currentTab='html',stepTab='html';
 try{
  const saved=JSON.parse(localStorage.getItem(key));
@@ -476,6 +539,15 @@ if(!state.lessons11){
  state.answers=move(state.answers);if(state.byStep)state.byStep=move(state.byStep);
  state.checks=state.checks.filter(k=>Math.floor(k/10)!==5).map(k=>Math.floor(k/10)>5?k-10:k);
  state.lessons11=true;
+}
+if(!state.lessons12b){
+ // Session 2 was redesigned: design and interaction moved into Session 1, and a cartoon lesson was added.
+ const map={0:0,1:1,2:2,3:3,4:4,5:7,6:8,7:5,8:6,9:9,10:11},to=i=>map[i]??i;
+ state.current=to(state.current);state.done=state.done.map(to);
+ const move=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[to(+k),v]));
+ state.answers=move(state.answers);if(state.byStep)state.byStep=move(state.byStep);
+ state.checks=state.checks.map(k=>to(Math.floor(k/10))*10+k%10);
+ state.lessons12b=true;
 }
 if(!state.byStep||typeof state.byStep!=='object'){
  // Saved by an earlier version: keep the student's own code on the step they were on.
@@ -587,7 +659,7 @@ Feature: [what I want to improve or add]
 Constraints: change one thing at a time and explain each change. Do not rewrite my whole website.
 I expected [what I wanted], but I see [the problem]. Here is a small piece of my code: [paste code without personal details].
 Give me one hint first, explain why it helps, and ask me to predict the result.</textarea><ol><li>Describe the problem in your own words.</li><li>Predict what the suggestion will change.</li><li>Test it, then explain the result.</li></ol><p class="subtle">This is a prompt helper, not a connected AI chat. Nothing is sent to an AI service by this website.</p>`);};
-$('facilitator').onclick=()=>openDialog('Xavier’s session notes',`<p><strong>10 students · grades 7–11 · two sessions.</strong> Each student owns their page. Use five buddy pairs for checks, with helpers explaining rather than taking over.</p><h3>Session 1 · Website Foundations</h3><p>Plan audience, purpose, and content → headings, paragraphs, and lists → links, images, and sections → CSS in a separate stylesheet → JavaScript’s role. Outcome: a working page each student can explain and edit.</p><h3>Session 2 · Build with AI</h3><p>How AI helps with design, code, and debugging → writing useful prompts → professional design → one useful interaction → focused iteration → testing and showcase. Outcome: a more polished, interactive page and a repeatable process for improving it with AI.</p><h3>Before class</h3><ul><li>Open this tool on every laptop. Test typing, Run preview, the JS tab, download, and reopening the downloaded files.</li><li>Choose and test the AI tool students may use. This workspace has no AI connection.</li><li>Rehearse one change at a time. Keep demonstrations short and let students build.</li><li>Let students use a nickname, hobby, or fictional profile. No personal photo is required.</li></ul><h3>Check understanding</h3><p>Ask each student to change a heading, explain a CSS rule, explain one line of JavaScript, and show one AI-assisted improvement they understand. Completion marks are self-reported, not test scores. This local tool has no teacher dashboard.</p><h3>If someone finishes early</h3><p>Add a second interaction, a small gallery, or an internal link using an id. Public publishing is outside these two sessions.</p><h3>About the learning source</h3><p>Original exercises organized around <a href="${base}" target="_blank" rel="noopener">MDN’s beginner website guide</a>. Instructional copy is a draft for Xavier to review before teaching.</p>`);
+$('facilitator').onclick=()=>openDialog('Xavier’s session notes',`<p><strong>10 students · grades 7–11 · two sessions.</strong> Each student owns their page. Use five buddy pairs for checks, with helpers explaining rather than taking over.</p><h3>Session 1 · Website Foundations</h3><p>Plan audience, purpose, and content → headings, paragraphs, and lists → links, images, and sections → CSS in a separate stylesheet → JavaScript’s role → professional design → one useful interaction. Outcome: a working, interactive page each student can explain and edit.</p><h3>Session 2 · Build with AI</h3><p>Building with a free AI tool, safely → clear prompts that ask the AI to check with you → one change at a time → moving cartoons → testing and showcase. Outcome: a livelier page and a repeatable way to improve it with AI.</p><h3>Before class</h3><ul><li>Open this tool on every laptop. Test typing, Run preview, the JS tab, download, and reopening the downloaded files.</li><li>Choose and test the AI tool students may use. This workspace has no AI connection.</li><li>Rehearse one change at a time. Keep demonstrations short and let students build.</li><li>Let students use a nickname, hobby, or fictional profile. No personal photo is required.</li></ul><h3>Check understanding</h3><p>Ask each student to change a heading, explain a CSS rule, explain one line of JavaScript, and show one AI-assisted improvement they understand. Completion marks are self-reported, not test scores. This local tool has no teacher dashboard.</p><h3>If someone finishes early</h3><p>Add a second interaction, a small gallery, or an internal link using an id. Public publishing is outside these two sessions.</p><h3>About the learning source</h3><p>Original exercises organized around <a href="${base}" target="_blank" rel="noopener">MDN’s beginner website guide</a>. Instructional copy is a draft for Xavier to review before teaching.</p>`);
 $('close-dialog').onclick=()=>$('help-dialog').close();
 $('menu-toggle').onclick=()=>{const opened=$('sidebar').classList.toggle('open');$('menu-toggle').setAttribute('aria-expanded',String(opened));};
 // Two clicks: the first asks, the second puts back the example code for this step.
