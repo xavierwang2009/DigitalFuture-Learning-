@@ -167,14 +167,14 @@ const lessons=[
 {title:'Headings, paragraphs & lists',session:1,tab:'html',source:'Creating_the_content',
  intro:'The words between the tags are yours. Start with a heading, an introduction, and a list.',
  learn:'An element usually has an opening tag, content, and a closing tag. In <h1>Hello!</h1>, h1 marks the main heading. Use one h1 for the page title, h2 for section headings, p for paragraphs, and a ul with one li for each list item. Headings describe structure, not just text size.',
- tasks:['Replace “My first website” with your own title.','Rewrite the introduction in two sentences. Keep the opening and closing tags.','Replace the three list items, press Run preview, and point to the code behind each change.'],
+ tasks:['In the HTML tab, change “Hi, I’m Sam” in the h1 to your own nickname.','Rewrite the introduction paragraph in your own words. Keep the opening and closing tags.','Replace Sam’s three hobbies with yours, press Run preview, and point to the code behind each change.'],
  hint:'Keep the angle brackets and the slash in </h1>. The editor holds the visible body of your page; the download adds <!doctype html>, head, title, and body around it.',
  question:'Which element belongs directly inside a ul list?',options:['li','p'],answer:0,
  explain:'Each li is one list item. Put headings and paragraphs outside the list.'},
 {title:'Links, images & sections',session:1,tab:'html',source:'Creating_the_content',
  intro:'Group related content into sections, then add a link and an image that help your visitor.',
  learn:'A section groups one topic and starts with an h2. An anchor, a, creates a link: its href holds the destination. An img shows a picture: src holds the image address and alt describes it for people who cannot see it. img has no closing tag.',
- tasks:['Before </main>, add a section with an h2 and a paragraph about a project or goal.','Add one image with an alt description that says what it shows.','Add one link with descriptive words instead of “click here.”'],
+ tasks:['Find the new “My projects” section. Change its paragraph to describe a project or goal of yours.','Change the image’s alt text so it says what the picture shows. Only use images you have permission to use.','Change the link words so they say where the link goes, instead of “click here.”'],
  hint:'Only use images you have permission to use; picsum.photos gives free sample photos for practice. Links are inactive in the preview so you do not lose your work. Test them in your downloaded page.',
  question:'What is an image’s alt text for?',options:['Describing it for people who cannot see it','Making it load faster'],answer:0,
  explain:'alt describes the image for screen readers, and it appears if the image cannot load.'},
@@ -188,14 +188,14 @@ const lessons=[
 {title:'Meet JavaScript',session:1,tab:'js',source:'Adding_interactivity',
  intro:'HTML is the content, CSS is the look, and JavaScript is the behavior: what happens when someone clicks, types, or scrolls.',
  learn:'JavaScript finds an element, then listens for an event. document.querySelector("h1") finds the first h1. addEventListener("click", …) runs code each time it is clicked. classList.toggle("fun") adds a class when it is missing and removes it when it is there, so your CSS can change the look.',
- tasks:['Open the JS tab and type the three JavaScript lines. Add the .fun rule in the CSS tab.','Run the preview and click your heading. Click it again.','Explain to your buddy which line finds, which line listens, and which line changes.'],
+ tasks:['Open the JS tab and read the three JavaScript lines. Then find the .fun rule in the CSS tab.','Run the preview and click your heading. Click it again.','Explain to your buddy which line finds, which line listens, and which line changes.'],
  hint:'JavaScript is case-sensitive: querySelector, not queryselector. If something goes wrong, the note under the editor shows the error and its line. Scripts run only inside the preview, and the preview cannot reach the internet.',
  question:'What does addEventListener do?',options:['Waits for an event, such as a click, then runs code','Changes the color of the page'],answer:0,
  explain:'It connects an event, such as a click, to the code that should run when it happens.'},
 {title:'Professional design',session:1,tab:'css',source:'Styling_the_content',
  intro:'Professional pages feel calm because they follow a few consistent rules.',
  learn:'Visual hierarchy makes the most important thing the biggest and boldest. A type scale uses a few related sizes, not many random ones. A consistent palette uses one main color, one accent, and readable neutrals, stored as CSS variables. display: flex lays items out in a row that can wrap on small screens.',
- tasks:['Ask Xavier or your buddy for one design improvement. Decide if it fits your audience.','Define two color variables and use them instead of repeated color values.','Pick three font sizes, then check your page in Wide and Narrow preview.'],
+ tasks:['Ask Xavier or your buddy for one design improvement. Decide if it fits your audience.','Change the two color variables, --main and --accent, to colors you like.','Pick three font sizes, then check your page in Wide and Narrow preview.'],
  hint:'Change one thing, run the preview, and compare. If a suggestion makes text harder to read, undo it.',
  question:'What creates visual hierarchy?',options:['Making every heading the same size','Making the most important content stand out most'],answer:1,
  explain:'Hierarchy guides the eye: size, weight, and color show what matters first.'},
@@ -631,9 +631,9 @@ window.addEventListener('message',e=>{
 function checkCode(){
  const d=new DOMParser().parseFromString(state.html,'text/html');const list=[];
  const record=(ok,yes,no)=>list.push({ok,text:(ok?'Found: ':'Try: ')+(ok?yes:no)});
- record(d.querySelectorAll('h1').length===1&&d.querySelector('h1').textContent.trim()!=='My first website','One personalized main heading.','use one h1 and replace the starter heading.');
- record([...d.querySelectorAll('p')].some(p=>p.textContent.trim().length>15&&!p.textContent.includes('Write a short introduction')),'A paragraph with your own content.','write your introduction inside a p element.');
- record(d.querySelectorAll('ul > li').length>=3&&!/My first interest|My second interest|Something I want to learn/.test(d.body.textContent),'Three personalized list items.','replace the three starter interests inside li elements.');
+ record(d.querySelectorAll('h1').length===1&&!/^(My first website|Hi, I.m Sam)$/.test(d.querySelector('h1').textContent.trim()),'One personalized main heading.','use one h1 and replace the example heading with your own.');
+ record([...d.querySelectorAll('p')].some(p=>p.textContent.trim().length>15&&!/Write a short introduction|I.m in grade 8\. I love music, soccer/.test(p.textContent)),'A paragraph with your own content.','write your introduction inside a p element.');
+ record(d.querySelectorAll('ul > li').length>=3&&!/My first interest|My second interest|Something I want to learn|Playing guitar|Soccer on weekends|Learning to code/.test(d.body.textContent),'Three personalized list items.','replace the three example hobbies inside li elements.');
  record(d.querySelectorAll('section').length>=2&&[...d.querySelectorAll('section')].some(s=>s.querySelector('h2')&&s.querySelector('p')),'An additional section with a heading and paragraph.','add a second section with an h2 and p.');
  record([...d.querySelectorAll('a[href]')].some(a=>/^https?:\/\/\S+$/i.test(a.getAttribute('href'))&&a.textContent.trim().length>3&&!/^click here$/i.test(a.textContent.trim())),'A descriptive web link (test its destination yourself).','add an a element with an https:// address and descriptive text.');
  const imgs=[...d.querySelectorAll('img')];
