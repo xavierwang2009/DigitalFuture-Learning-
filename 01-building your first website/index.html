@@ -171,7 +171,7 @@ const lessons=[
  intro:'A good website starts with a plan, not code. Choose a subject you care about: yourself, a hobby, or an imaginary person.',
  learn:'A website is a set of files a browser displays. HTML describes the content, CSS controls how it looks, and JavaScript adds behavior. Before writing any of them, decide who the page is for, why it exists, and what it will say.',
  tasks:['Choose your audience: who will visit your page?','Write its purpose in one sentence: what should visitors learn or do?','Sketch your content on paper: an introduction, your interests, and a project or gallery.'],
- hint:'“A page about drawing, for friends who want to try it” is enough. Use a nickname or fictional name. You do not need a photo of yourself, your school name, or contact details.',
+ hint:'“A page about me, for classmates who want to get to know me” is enough. Use a nickname or fictional name. You do not need a photo of yourself, your school name, or contact details.',
  fields:[['audience','My visitors are'],['purpose','My page helps them'],['content','My three sections will be']],
  question:'Which language describes headings and paragraphs?',options:['HTML','CSS','JavaScript'],answer:0,
  explain:'HTML describes content and structure. CSS changes how it looks, and JavaScript adds behavior.'},
@@ -214,7 +214,7 @@ const lessons=[
 {title:'Write a useful prompt',session:2,tab:'html',source:'',
  intro:'A vague prompt gets a vague answer. Describe your page like a designer briefing a teammate.',
  learn:'A useful prompt names four things: your audience, the style you want, the feature you need, and your constraints, such as “HTML and CSS only” or “change one thing at a time.” Include a small piece of your code, and ask for an explanation, not just an answer.',
- snippet:'My website is about drawing, for classmates who want to try it.\nStyle: friendly and clean, with one bright accent color.\nFeature: make my project section easier to scan.\nConstraints: HTML and CSS only. Change one thing at a time\nand explain each change. Here is my CSS: [paste a small part]',
+ snippet:'My website is a personal page about me, for classmates.\nStyle: friendly and clean, with one bright accent color.\nFeature: make my project section easier to scan.\nConstraints: HTML and CSS only. Change one thing at a time\nand explain each change. Here is my CSS: [paste a small part]',
  tasks:['Write your own prompt with audience, style, feature, and constraints.','Swap prompts with your buddy. Is anything missing or unclear?','Improve your prompt once, then save it in the box below.'],
  hint:'Leave out personal details: no full name, school, address, or photos of yourself. Be specific about what you want and what must not change.',
  fields:[['prompt','My prompt']],
@@ -299,36 +299,36 @@ const codeName=e=>e.fam==='html'||e.fam==='css'||e.fam==='js';
 // The example website grows one step per lesson. Each step holds the whole HTML, CSS, and JS at that point;
 // lines that are new since the step before are highlighted in the lesson.
 const plan=`<\!-- My plan
-  Audience: classmates who want to start drawing
-  Purpose: show them an easy way to begin
+  Audience: my classmates and new friends
+  Purpose: help them get to know me
 -->`;
 const headerHTML=`<header>
-  <h1>A page about drawing</h1>
-  <p>I enjoy turning everyday things into sketches. Here is how you can start too.</p>
+  <h1>Hi, I'm Sam</h1>
+  <p>I'm in grade 8. I love music, soccer, and making things with code.</p>
 </header>`;
 const headerThemeHTML=`<header>
-  <h1>A page about drawing</h1>
-  <p>I enjoy turning everyday things into sketches. Here is how you can start too.</p>
+  <h1>Hi, I'm Sam</h1>
+  <p>I'm in grade 8. I love music, soccer, and making things with code.</p>
   <button id="theme">Switch theme</button>
 </header>`;
 const interestsHTML=`  <section>
-    <h2>What I like to draw</h2>
+    <h2>My hobbies</h2>
     <ul>
-      <li>Pencil portraits</li>
-      <li>Comic strips</li>
-      <li>Buildings in my town</li>
+      <li>Playing guitar</li>
+      <li>Soccer on weekends</li>
+      <li>Learning to code</li>
     </ul>
   </section>`;
 const projectHTML=`  <section>
-    <h2>My project</h2>
-    <p>A gallery of my favorite sketches.</p>
-    <img src="https://picsum.photos/400/240" alt="A sample landscape photo">
-    <a href="https://developer.mozilla.org/">Explore MDN web guides</a>
+    <h2>My projects</h2>
+    <p>This year I'm building my first website. Here is a photo from my favorite hike.</p>
+    <img src="https://picsum.photos/id/1018/400/240" alt="Mountains and a forest seen from a hiking trail">
+    <a href="https://developer.mozilla.org/">The guide I use to learn HTML</a>
   </section>`;
 const footerHTML=`<footer>
-  <p>Made by Sketchbook Sam, a student in the website workshop.</p>
+  <p>Made by Sam, a student in the website workshop.</p>
 </footer>`;
-const h1=[plan,'',`<\!-- 1. Introduction -->`,'',`<\!-- 2. What I like to draw -->`,'',`<\!-- 3. My project -->`].join('\n');
+const h1=[plan,'',`<\!-- 1. About me -->`,'',`<\!-- 2. My hobbies -->`,'',`<\!-- 3. My projects -->`].join('\n');
 const h2=[plan,'',headerHTML,'','<main>',interestsHTML,'</main>'].join('\n');
 const h3=[plan,'',headerHTML,'','<main>',interestsHTML,'',projectHTML,'</main>'].join('\n');
 const h10=[plan,'',headerThemeHTML,'','<main>',interestsHTML,'',projectHTML,'</main>'].join('\n');
@@ -433,8 +433,8 @@ document.querySelector("#theme")
 
 const steps=[
  {html:h1,css:noCSS,js:noJS,note:'Your plan sits at the top of the HTML as a comment. Browsers do not show comments, so the preview stays empty for now.'},
- {html:h2,css:noCSS,js:noJS,note:'The placeholders became real content: a header with an h1 and an introduction, and a section with a list.'},
- {html:h3,css:noCSS,js:noJS,note:'A second section adds an image with alt text and a link with descriptive words.'},
+ {html:h2,css:noCSS,js:noJS,note:'The placeholders became real content: a header that says hello with an h1 and an introduction, and a section listing hobbies.'},
+ {html:h3,css:noCSS,js:noJS,note:'A projects section adds a photo with alt text and a link with descriptive words.'},
  {html:h3,css:css4,js:noJS,note:'The HTML did not change. Three CSS rules set the font, background, heading color, and section spacing.'},
  {html:h3,css:css5,js:js5,note:'Three lines of JavaScript find the h1, wait for a click, and toggle the .fun class that CSS colors.'},
  {html:h3,css:css7,js:js5,note:'Debugging with AI: it explained why the image could overflow a phone. We kept one img rule we can explain.'},
